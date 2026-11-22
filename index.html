@@ -39,6 +39,41 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .scrim{position:fixed;inset:0;background:#241f1d26;border:0;z-index:2}
 @media(max-width:680px){.sidebar{transform:translateX(-100%);transition:transform .2s ease}.sidebar.is-open{transform:translateX(0)}.workspace{margin-left:0;padding:132px 24px 40px}.menu-toggle{display:block}.sidebar .brand{margin-top:77px}nav{margin-top:36px}.identity img{width:62px;height:38px;margin-bottom:19px}.identity h1{font-size:clamp(32px,8.8vw,48px)}.tool-view h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* SYNTHKISS / FILM 001 */
+.templates{min-height:0;max-width:820px;margin:58px auto 0}
+.template-eyebrow{font:600 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.21em;color:#96847d}
+.template-showcase{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:35px;align-items:center;margin:18px auto 0}
+.template-video-button{position:relative;padding:0;background:#aec0bd;border:0;width:100%;aspect-ratio:9/16;overflow:hidden;text-align:left;border-radius:5px;box-shadow:0 14px 39px #261d1a27}
+.template-video-button video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.template-video-caption{position:absolute;inset:auto 0 0;padding:35px 17px 18px;display:flex;justify-content:space-between;align-items:center;color:white;background:linear-gradient(transparent,#161311c9);font-size:11px;letter-spacing:.12em}
+.template-heading{font:400 clamp(37px,4.5vw,57px)/1.04 Georgia,'Times New Roman',serif;margin:12px 0}
+.template-description{max-width:320px;font-size:14px;color:#756d67;line-height:1.6}
+.template-try{border:1px solid #3e302c;background:#2b211e;color:white;padding:13px 22px;margin:16px 0;font-size:12px;letter-spacing:.06em}
+.template-try:hover{background:#49352f}
+.template-meta{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#8a7c75}
+#template-tool-view{margin:28px auto 0;max-width:820px}
+#template-tool-view[hidden]{display:none!important}
+#template-tool-view .template-showcase{margin-top:16px}
+.template-dialog{width:min(94vw,860px);max-height:92vh;border:0;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 26px 100px #0008}
+.template-dialog::backdrop{background:#16100fcb}
+.template-dialog-inner{display:grid;grid-template-columns:minmax(185px,330px) 1fr;gap:25px;padding:21px}
+.template-dialog-player{display:block;width:100%;max-height:78vh;aspect-ratio:9/16;object-fit:contain;background:#111}
+.template-dialog-content{padding:7px 13px 10px 0}
+.template-dialog-content h2{font:400 40px Georgia,serif;margin:28px 0 9px}
+.template-dialog-content p{font-size:12px;line-height:1.65;color:#7b6e66}
+.template-dialog-close{display:block;margin-left:auto;padding:4px;border:0;background:none;font-size:28px}
+.template-upload{margin-top:20px;padding:16px;border:1px dashed #b7a9a1;display:block;cursor:pointer;font-size:12px}
+.template-upload input{display:block;width:100%;margin-top:8px;font-size:11px}
+.template-local-photo{display:block;margin:14px 0 0;max-height:105px;max-width:100%;object-fit:contain;border:1px solid var(--line)}
+.template-local-photo[hidden]{display:none}
+.template-consent{display:flex;gap:9px;margin:12px 0;font-size:12px;align-items:flex-start}
+.template-consent input{margin:2px 0 0}
+.template-step-status{color:#756961!important;min-height:1.5em}
+.template-step-button{padding:13px 17px;margin:7px 0;border:0;background:#2b211e;color:#fff;font-size:12px}
+.template-step-button:hover{background:#49352f}
+@media(max-width:680px){.templates{margin:36px auto 0}.template-showcase{grid-template-columns:1fr;gap:19px}.template-video-button{max-width:290px;margin:auto}.template-details{max-width:300px;margin:auto}.template-heading{font-size:39px}.template-dialog-inner{display:block;padding:13px}.template-dialog-player{height:min(42vh,410px);aspect-ratio:auto}.template-dialog-content{padding:10px}.template-dialog-content h2{font-size:33px;margin:6px 0}.template-dialog-close{position:absolute;right:20px;top:20px;border-radius:50%;width:37px;height:37px;color:white;background:#17110dbf}}
+
 </style>
 </head>
 <body>
@@ -58,18 +93,101 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <main class="workspace" id="workspace" tabindex="-1">
 <section id="home-view" aria-label="Synthkiss home">
 <div class="identity"><img src="assets/kiss.svg" alt="" width="72" height="44"><h1>SYNTHKISS</h1></div>
-<div class="templates" id="templates" aria-label="Template workspace"></div>
+<div class="templates" id="templates" aria-label="Template workspace"><p class="template-eyebrow">THE SCENE ARCHIVE / 001</p><div id="home-template"></div></div>
 </section>
-<section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p>Generation is not available yet.</p></section>
+<section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><div id="template-tool-view" hidden></div></section>
 </main>
+
+<dialog id="template-dialog" class="template-dialog" aria-labelledby="template-dialog-title">
+  <div class="template-dialog-inner">
+    <video id="template-dialog-player" class="template-dialog-player" playsinline preload="none" controls aria-label="Shoreline video template preview"></video>
+    <div class="template-dialog-content">
+      <button class="template-dialog-close" id="template-dialog-close" type="button" aria-label="Close scene">×</button>
+      <span class="template-eyebrow">SYNTHKISS / FILM 001</span>
+      <h2 id="template-dialog-title">Shoreline</h2>
+      <p>Five-second original AI-character scene. Choose a photo of yourself to try the public preparation flow.</p>
+      <label class="template-upload">Select your photo
+        <input id="template-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Select your own face photo">
+      </label>
+      <img id="template-local-photo" class="template-local-photo" hidden alt="Your selected photo, previewed locally">
+      <label class="template-consent"><input type="checkbox" id="template-self-confirm"><span>I confirm the photo shows me and I am at least 18 years old.</span></label>
+      <button id="template-continue" class="template-step-button" type="button">Continue with my photo</button>
+      <p id="template-step-status" class="template-step-status" role="status">Public preview: no personal data leaves your browser.</p>
+      <p>Video generation and identity verification are not connected yet. This is a working preview and photo-selection test, not a face-swapped result.</p>
+    </div>
+  </div>
+</dialog>
 <script>
+
+const firstTemplate = Object.freeze({
+  id: 'shoreline-001', title: 'Shoreline', source: 'AI-generated', durationSeconds: 5.056,
+  previewVideo: "https://v3b.fal.media/files/b/0ab38ac0/TSplaiiVpOrAmIEyno43-_parallel-vision-8e5754bb-e8e2-4c72-8cd7-6557aa79c8dd.mp4"
+});
+const templateCard=document.createElement('div');
+templateCard.className='template-showcase';
+templateCard.innerHTML=
+ '<button type="button" class="template-video-button" id="template-card-open" aria-label="Preview Shoreline template">'+
+ '<video id="template-card-video" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
+ '<span class="template-video-caption"><span>FILM 001 / SHORELINE</span><span aria-hidden="true">▶</span></span></button>'+
+ '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST</p><h2 class="template-heading">Shoreline</h2>'+
+ '<p class="template-description">A sunlit moment by the sea. Choose the film, then step into the scene.</p>'+
+ '<p class="template-meta">VERTICAL 9:16 · 5 SEC</p>'+
+ '<button type="button" class="template-try" id="template-try">Try this scene</button></div>';
+const templateLoop=templateCard.querySelector('#template-card-video');
+templateLoop.src=firstTemplate.previewVideo;
+const templateDialog=document.getElementById('template-dialog');
+const templatePlayer=document.getElementById('template-dialog-player');
+const templatePhoto=document.getElementById('template-photo');
+const localPreview=document.getElementById('template-local-photo');
+const stepStatus=document.getElementById('template-step-status');
+let photoUrl=null;
+function openTemplate(){
+  templateLoop.pause();
+  templatePlayer.src=firstTemplate.previewVideo;
+  templateDialog.showModal();
+}
+templateCard.querySelector('#template-card-open').addEventListener('click',openTemplate);
+templateCard.querySelector('#template-try').addEventListener('click',openTemplate);
+document.getElementById('template-dialog-close').addEventListener('click',()=>templateDialog.close());
+templateDialog.addEventListener('click',event=>{if(event.target===templateDialog)templateDialog.close()});
+templateDialog.addEventListener('close',()=>{
+  templatePlayer.pause();templatePlayer.removeAttribute('src');templatePlayer.load();
+  templatePhoto.value='';document.getElementById('template-self-confirm').checked=false;
+  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
+  localPreview.hidden=true;localPreview.removeAttribute('src');
+  stepStatus.textContent='Public preview: no personal data leaves your browser.';
+  if(!document.hidden)templateLoop.play().catch(()=>{});
+});
+templatePhoto.addEventListener('change',()=>{
+  const photo=templatePhoto.files&&templatePhoto.files[0];
+  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
+  localPreview.hidden=true;localPreview.removeAttribute('src');
+  if(!photo){stepStatus.textContent='Choose a photo to continue.';return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(photo.type)||photo.size>10*1024*1024){
+    templatePhoto.value='';stepStatus.textContent='Choose a JPG, PNG or WebP photo under 10 MB.';return;
+  }
+  photoUrl=URL.createObjectURL(photo);
+  localPreview.src=photoUrl;localPreview.hidden=false;
+  stepStatus.textContent='Photo selected locally. Confirm ownership to test the next step.';
+});
+document.getElementById('template-continue').addEventListener('click',()=>{
+  if(!photoUrl){stepStatus.textContent='Choose your own photo first.';return;}
+  if(!document.getElementById('template-self-confirm').checked){stepStatus.textContent='Confirm that you own the identity and are an adult.';return;}
+  stepStatus.textContent='Photo selection complete. The real generation service is not available yet; nothing has been uploaded or charged.';
+});
+function positionTemplate(onTool){
+  document.getElementById('template-tool-view').hidden=!onTool;
+  (onTool?document.getElementById('template-tool-view'):document.getElementById('home-template')).appendChild(templateCard);
+  if(!document.hidden)templateLoop.play().catch(()=>{});
+}
+
 const sidebar=document.getElementById('sidebar');
 const toggle=document.querySelector('.menu-toggle');
 const scrim=document.querySelector('.scrim');
 const links=[...document.querySelectorAll('.nav-link')];
 const mobile=matchMedia('(max-width:680px)');
 function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';document.getElementById('home-view').hidden=!home;document.getElementById('tool-view').hidden=home;document.getElementById('tool-title').textContent=active.textContent.trim();document.title='Synthkiss — '+active.textContent.trim();menu(false);}
+function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';document.getElementById('home-view').hidden=!home;document.getElementById('tool-view').hidden=home;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else templateLoop.pause();menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
 sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
