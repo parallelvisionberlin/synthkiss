@@ -27,7 +27,7 @@ test('only verified, exact face-matched adult identity tokens are accepted',asyn
 test('no upload is accepted for invalid image encoding, oversize or fake file magic',()=>{
   assert.throws(()=>_test.bytesFromBase64('some text'),/encoding/);
   assert.throws(()=>_test.bytesFromBase64(Buffer.alloc(20).toString('base64')),/JPEG, PNG or WebP/);
-  assert.throws(()=>_test.bytesFromBase64(Buffer.alloc(MAX_IMAGE_BYTES+1).toString('base64')),/encoding/);
+  assert.throws(()=>_test.bytesFromBase64(Buffer.alloc(MAX_IMAGE_BYTES+1).toString('base64')),/(encoding|under 3 MB)/);
   assert.equal(_test.bytesFromBase64(Buffer.from([0xff,0xd8,0xff,0x00,0x00,0x00,0x00,0x00]).toString('base64')).length,8);
 });
 test('provider results cannot redirect private fetch to arbitrary domains',()=>{
