@@ -1,0 +1,41 @@
+name: Shoreline face swap checks
+on:
+  push:
+    branches: ["feature/shoreline-face-swap"]
+  pull_request:
+    paths:
+      - "provider/**"
+      - "functions/**"
+      - "tests/**"
+      - "face-swap-pilot.html"
+      - "schema/**"
+      - "_routes.json"
+      - ".github/workflows/face-swap-checks.yml"
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript syntax
+        run: |
+          node --check provider/spicy.mjs
+          node --check provider/face-swap-service.mjs
+          node --check 'functions/api/face-swap/[[action]].js'
+          node --check scripts/issue-identity-proof.mjs
+      - name: Verify backend security rules
+        run: node --test tests/shoreline-face-swap.test.mjs
+      - name: Check page inline module syntax
+        run: |
+          node --experimental-vm-modules --input-type=module -e "
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          for (const file of ['index.html','face-swap-pilot.html']) {
+            const html = fs.readFileSync(file,'utf8');
+            const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
+            for (const m of scripts) new vm.SourceTextModule(m[1]);
+          }"

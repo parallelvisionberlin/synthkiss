@@ -112,6 +112,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
       <img id="template-local-photo" class="template-local-photo" hidden alt="Your selected photo, previewed locally">
       <label class="template-consent"><input type="checkbox" id="template-self-confirm"><span>I confirm the photo shows me and I am at least 18 years old.</span></label>
       <button id="template-continue" class="template-step-button" type="button">Continue with my photo</button>
+      <p><a href="/face-swap-pilot.html" class="template-step-button" style="display:inline-block;text-decoration:none">Open verified Face Swap pilot</a></p>
       <p id="template-step-status" class="template-step-status" role="status">Public preview: no personal data leaves your browser.</p>
       <p>Video generation and identity verification are not connected yet. This is a working preview and photo-selection test, not a face-swapped result.</p>
     </div>
@@ -173,7 +174,7 @@ templatePhoto.addEventListener('change',()=>{
 document.getElementById('template-continue').addEventListener('click',()=>{
   if(!photoUrl){stepStatus.textContent='Choose your own photo first.';return;}
   if(!document.getElementById('template-self-confirm').checked){stepStatus.textContent='Confirm that you own the identity and are an adult.';return;}
-  stepStatus.textContent='Photo selection complete. The real generation service is not available yet; nothing has been uploaded or charged.';
+  stepStatus.textContent='Photo preview complete. To request a real face swap, open the verified pilot below. You will need an identity proof for this exact face.';
 });
 function positionTemplate(onTool){
   document.getElementById('template-tool-view').hidden=!onTool;
