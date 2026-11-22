@@ -1,5 +1,14 @@
 # SYNTHKISS
 
+
+## 2026-11-22: Shoreline Face Swap integration (Preview only)
+
+**PR #3 / branch \`feature/shoreline-face-swap\`** adds a server-side Face Swap implementation, the dedicated \`face-swap-pilot.html\` quote → confirmation → status → private MP4 flow, Cloudflare Pages Functions, separate D1/R2 bindings, and automated security tests. It reuses \`provider/spicy.mjs\` from the earlier Nov 10–11 authenticated provider-check branch.
+
+**Not live or paid-tested:** Cloudflare D1, R2 and the identity-signing secret still need to be configured in Preview. Real customer identity verification is not connected. No customer face image is sent to SpicyAPI until valid verified adult authorization matching the precise photo is supplied. Unverified public generation must remain blocked.
+
+Full deployment and verification instructions: [FACE-SWAP-PILOT.md](FACE-SWAP-PILOT.md). Do not merge the draft pull request until the verified private pilot passes and the public identity/billing/deletion workflow is ready.
+
 Independent template-first AI marketplace prototype.
 
 ## Current project checkpoint: 2026-11-11
