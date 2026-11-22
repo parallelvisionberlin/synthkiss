@@ -28,7 +28,7 @@ test('no upload is accepted for invalid image encoding, oversize or fake file ma
   assert.throws(()=>_test.bytesFromBase64('some text'),/encoding/);
   assert.throws(()=>_test.bytesFromBase64(Buffer.alloc(20).toString('base64')),/JPEG, PNG or WebP/);
   assert.throws(()=>_test.bytesFromBase64(Buffer.alloc(MAX_IMAGE_BYTES+1).toString('base64')),/encoding/);
-  assert.equal(_test.bytesFromBase64(Buffer.from([0xff,0xd8,0xff,0x00,0x00]).toString('base64')).length,5);
+  assert.equal(_test.bytesFromBase64(Buffer.from([0xff,0xd8,0xff,0x00,0x00,0x00,0x00,0x00]).toString('base64')).length,8);
 });
 test('provider results cannot redirect private fetch to arbitrary domains',()=>{
   assert.throws(()=>_test.safeOutputUrl('https://uploads.spicyapi.ai.evil.example/video.mp4'),/unexpected/);
