@@ -31,11 +31,11 @@ jobs:
         run: node --test tests/shoreline-face-swap.test.mjs
       - name: Check page inline module syntax
         run: |
-          node --input-type=module -e "
+          node --experimental-vm-modules --input-type=module -e "
           import fs from 'node:fs';
           import vm from 'node:vm';
           for (const file of ['index.html','face-swap-pilot.html']) {
             const html = fs.readFileSync(file,'utf8');
             const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
             for (const m of scripts) new vm.SourceTextModule(m[1]);
-          }" --experimental-vm-modules
+          }"
