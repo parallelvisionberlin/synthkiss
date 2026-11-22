@@ -172,7 +172,7 @@ function sceneCards(){
   '<span class="scene-art" aria-hidden="true"></span><span class="scene-top"><span class="scene-seq">SK / 0'+(i+1)+'</span><span class="scene-mode">CONCEPT</span></span>'+
   '<span class="scene-sigil" aria-hidden="true">'+(i%2?'N':'A')+'</span>'+
   '<span class="scene-bottom"><span class="scene-cast">DIGITAL CAST / '+s.cast.toUpperCase()+'</span><span class="scene-name">'+s.name+'</span>'+
-  '<span class="scene-detail"><span>'+s.genre+'</span><span class="scene-play" aria-hidden="true">↗</span></span></span></button>').join('')+'</div></div>'+
+  '<span class="scene-detail"><span>'+s.genre+'</span><span class="scene-play" aria-hidden="true">+</span></span></span></button>').join('')+'</div></div>'+
   '<p class="scene-caption">Concept artworks, not finished videos. The final Alma and Nina template clips will use original AI-generated footage.</p>';
 }
 
@@ -225,7 +225,7 @@ document.addEventListener('submit',event=>{
      'Your direction is held only in this page. Select a template to preview it. No upload or generation.':
      'Select a template below to explore its scene. No generation is connected.';
   const target=composer.closest('#i2v-showcase')?.querySelector('.cascade-scroller')||document.getElementById('templates');
-  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 });
 
 document.getElementById('scene-dialog-close').addEventListener('click',()=>sceneDialog.close());
