@@ -134,6 +134,35 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .deck-ref-controls button{background:#252525;color:white;border:1px solid #555;border-radius:9px;padding:9px 12px}
 .deck-ref-controls label{font-size:13px;font-weight:700}
 @media(max-width:680px){.inspire-reference-options button{height:72px}.deck-reference-image{max-height:300px}}
+
+/* Text-to-Image template browser: left controls and a responsive cinematic card cascade */
+.text-image-browser{color:#f5f5f5;background:#0b0b0d;border-radius:18px;min-height:calc(100svh - 195px);padding:22px}
+.text-image-browser h1{font:700 clamp(28px,3vw,38px)/1.1 Arial,sans-serif;letter-spacing:-.03em;margin:0}
+.text-image-browser .ti-lead{color:#b0b0b5;margin:9px 0 22px;font-size:14px}
+.ti-layout{display:grid;grid-template-columns:minmax(255px,310px) minmax(0,1fr);gap:23px}
+.ti-editor{border:1px solid #292a2d;border-radius:18px;padding:18px;background:#141518;align-self:start;position:sticky;top:18px}
+.ti-editor label{font-size:13px;display:block;color:#ddd;margin-bottom:9px;font-weight:600}
+.ti-editor textarea{width:100%;min-height:170px;border:1px solid #36363a;border-radius:12px;padding:13px;resize:vertical;background:#202126;color:#fff;font:14px/1.55 Arial,sans-serif}
+.ti-editor select{width:100%;border:1px solid #36363a;background:#202126;color:#f5f5f5;border-radius:10px;padding:11px}
+.ti-field{margin:14px 0}.ti-cta{background:#f1eef0;color:#141214;font-size:14px;border:0;border-radius:12px;width:100%;padding:15px;font-weight:700}
+.ti-cta:disabled{opacity:.42;cursor:not-allowed}.ti-help{font-size:12px;line-height:1.55;color:#aaa}
+.ti-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.ti-toolbar input{background:#1b1c20;color:#fff;border:1px solid #36363a;border-radius:10px;padding:10px 12px;min-width:150px;flex:1}
+.ti-toolbar select{background:#1b1c20;color:#fff;border:1px solid #36363a;border-radius:10px;padding:10px 11px}
+.ti-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.ti-card{border:1px solid #343436;border-radius:12px;overflow:hidden;min-width:0;position:relative;background:#27272b;padding:0;text-align:left;color:white;aspect-ratio:3/4;display:flex;align-items:flex-end}
+.ti-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.ti-card:hover img{transform:scale(1.035)}
+.ti-card::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#090909c9);pointer-events:none}
+.ti-card-content{position:relative;z-index:1;padding:15px 12px;display:flex;flex-direction:column;gap:6px}
+.ti-card-content strong{font-size:13px}.ti-card-content small{color:#ddd;font-size:11px}
+.ti-card[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+.ti-card[aria-pressed=true]::before{content:"✓";position:absolute;right:10px;top:10px;z-index:2;background:#fff;color:#151515;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.ti-empty{border:1px dashed #444;border-radius:14px;min-height:220px;padding:28px;display:grid;place-content:center;text-align:center;color:#aaa;line-height:1.5}
+.ti-selected-preview{height:132px;border-radius:12px;background:#222;border:1px solid #444;overflow:hidden;display:grid;place-items:center;color:#aaa;font-size:12px}
+.ti-selected-preview img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1080px){.ti-layout{grid-template-columns:1fr}.ti-editor{position:static}.ti-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.text-image-browser{padding:14px}.ti-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ti-card-content{padding:11px}.ti-card-content strong{font-size:12px}}
 </style>
 </head>
 <body>
@@ -145,6 +174,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <nav aria-label="Main navigation">
 <a class="nav-link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><span>Home</span></a>
 <a class="nav-link" href="#inspiration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Inspiration</span></a>
+<a class="nav-link" href="#text-to-image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M12 8v9M8 17h8"/></svg><span>Text to Image</span></a>
 <a class="nav-link" href="#image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Image</span></a>
 <a class="nav-link" href="#image-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m10 8 6 4-6 4Z"/></svg><span>Image to Video</span></a>
 <a class="nav-link" href="#video-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="m16 10 6-4v12l-6-4M7 9l5 3-5 3Z"/></svg><span>Video to Video</span></a>
@@ -173,6 +203,26 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
       <p class="inspire-note">Opens the Image workspace with your prompt and settings. No image is generated or charged here. Midnight Heat uses the supplied real scene photos. Other scenes are previews awaiting their approved artwork.</p>
     </div>
   </div>
+</section>
+
+<section class="text-image-browser" id="text-image-browser" hidden aria-labelledby="ti-title">
+<h1 id="ti-title">Text to Image</h1><p class="ti-lead">Choose a scene to start creating, or write your own prompt. Templates load into Image Studio before generation.</p>
+<div class="ti-layout">
+  <div class="ti-editor">
+    <label for="ti-prompt">Prompt</label><textarea id="ti-prompt" maxlength="500" placeholder="Describe the image you want to create..."></textarea>
+    <div class="ti-field"><label for="ti-selected-preview">Selected template</label><div class="ti-selected-preview" id="ti-selected-preview">Choose a scene from the gallery</div></div>
+    <div class="ti-field"><label for="ti-model">Model</label><select id="ti-model"><option>Seedream 5.5</option><option>PV Still</option></select></div>
+    <div class="ti-field"><label for="ti-mood">Mood</label><select id="ti-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></div>
+    <div class="ti-field"><label for="ti-ratio">Aspect ratio</label><select id="ti-ratio"><option>4:5</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
+    <button class="ti-cta" id="ti-open-studio" type="button">Open in Image Studio</button>
+    <p class="ti-help">No credits are used here. Scene images are references; the real generation service has not been connected.</p>
+  </div>
+  <div>
+    <div class="ti-toolbar"><input id="ti-search" type="search" placeholder="Search scene templates" aria-label="Search scene templates"><select id="ti-category" aria-label="Filter templates by category"><option value="All">All scenes</option><option>Night</option><option>Fashion</option><option>Editorial</option><option>Travel</option></select><span id="ti-count" class="ti-help"></span></div>
+    <div class="ti-gallery" id="ti-gallery" aria-label="Text to Image scene templates"></div>
+    <p class="ti-help">The gallery expands as approved SFW photographs are added. No example screenshot images are copied into the catalog.</p>
+  </div>
+</div>
 </section>
 <section id="image-deck-view" class="image-deck" hidden aria-labelledby="image-deck-title">
   <button type="button" class="deck-back" id="deck-back">← Back to Inspiration</button>
@@ -391,8 +441,58 @@ function populateImageDeck(){
  if(selectedReference)deckImage.src=selectedReference;else deckImage.removeAttribute('src');
  document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
 }
-document.getElementById('inspire-use').addEventListener('click',()=>{populateImageDeck();location.hash='#image';});
-document.getElementById('deck-back').addEventListener('click',()=>location.hash='#inspiration');
+document.getElementById('inspire-use').addEventListener('click',()=>{populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
+document.getElementById('deck-back').addEventListener('click',()=>location.hash=imageDeckOrigin==='text-to-image'?'#text-to-image':'#inspiration');
+
+
+/* Curated SFW template catalog, separate from Inspiration. Add future photos to this array. */
+const textImageCatalog=[
+ {id:'midnight-heat',title:'Midnight Heat',category:'Night',image:inspirations[0].image,
+ prompt:inspirations[0].prompt,mood:'None',ratio:'4:5',reference:inspirations[0].image}
+];
+let selectedTextImage=null;
+const tiGallery=document.getElementById('ti-gallery');
+function renderTextImageGallery(){
+ const search=document.getElementById('ti-search').value.trim().toLowerCase();
+ const category=document.getElementById('ti-category').value;
+ const visible=textImageCatalog.filter(x=>(category==='All'||x.category===category)&&(!search||(x.title+' '+x.category).toLowerCase().includes(search)));
+ tiGallery.replaceChildren();
+ for(const item of visible){
+  const card=document.createElement('button');card.className='ti-card';card.type='button';card.setAttribute('aria-pressed',String(selectedTextImage?.id===item.id));
+  card.setAttribute('aria-label','Load '+item.title+' template');
+  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.title+' scene';img.loading='lazy';card.append(img);}
+  const copy=document.createElement('span');copy.className='ti-card-content';
+  const title=document.createElement('strong');title.textContent=item.title;
+  const categoryText=document.createElement('small');categoryText.textContent=item.category;
+  copy.append(title,categoryText);card.append(copy);
+  card.addEventListener('click',()=>loadTextImageTemplate(item));tiGallery.append(card);
+ }
+ document.getElementById('ti-count').textContent=visible.length+' scene'+(visible.length===1?'':'s');
+ if(!visible.length){const empty=document.createElement('div');empty.className='ti-empty';empty.textContent='No matching scenes yet. More curated templates will appear here as images are added.';tiGallery.append(empty);}
+}
+function loadTextImageTemplate(item){
+ selectedTextImage=item;document.getElementById('ti-prompt').value=item.prompt;
+ document.getElementById('ti-mood').value=item.mood;document.getElementById('ti-ratio').value=item.ratio;
+ const preview=document.getElementById('ti-selected-preview');preview.replaceChildren();
+ if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.title+' selected scene';preview.append(img);}else preview.textContent=item.title;
+ renderTextImageGallery();
+}
+document.getElementById('ti-search').addEventListener('input',renderTextImageGallery);
+document.getElementById('ti-category').addEventListener('change',renderTextImageGallery);
+document.getElementById('ti-open-studio').addEventListener('click',()=>{
+ document.getElementById('deck-prompt').value=document.getElementById('ti-prompt').value;
+ document.getElementById('deck-model').value=document.getElementById('ti-model').value;
+ document.getElementById('deck-mood').value=document.getElementById('ti-mood').value;
+ document.getElementById('deck-ratio').value=document.getElementById('ti-ratio').value;
+ const ref=selectedTextImage?.reference||null;
+ const img=document.getElementById('deck-reference-image');img.hidden=!ref;
+ if(ref)img.src=ref;else img.removeAttribute('src');
+ document.getElementById('deck-scene-status').textContent=selectedTextImage?'Selected text-to-image template: '+selectedTextImage.title:'Custom text-to-image prompt. No reference selected.';
+ imageDeckOrigin='text-to-image';
+ location.hash='#image';
+});
+let imageDeckOrigin='inspiration';
+renderTextImageGallery();
 
 const sidebar=document.getElementById('sidebar');
 const toggle=document.querySelector('.menu-toggle');
@@ -400,7 +500,7 @@ const scrim=document.querySelector('.scrim');
 const links=[...document.querySelectorAll('.nav-link')];
 const mobile=matchMedia('(max-width:680px)');
 function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
+function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const textImage=active.hash==='#text-to-image';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('text-image-browser').hidden=!textImage;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||textImage||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
 sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
