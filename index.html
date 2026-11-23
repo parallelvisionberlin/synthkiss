@@ -78,6 +78,62 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .template-archive .template-showcase{padding-bottom:30px;border-bottom:1px solid var(--line)}
 .template-archive .template-showcase:last-child{border-bottom:0}
 @media(max-width:680px){.template-archive{gap:26px}}
+
+/* Inspiration / dark creative surface, scoped to avoid changing the existing archive */
+.inspiration-view,.image-deck{color:#f4f4f4;background:#090909;border-radius:18px;padding:26px 28px;min-height:calc(100svh - 190px);font-family:Arial,Helvetica,sans-serif}
+.inspiration-view h1,.image-deck h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(32px,3.1vw,46px)}
+.inspiration-sub{color:#bababa;font-size:15px;margin:8px 0 28px}
+.inspiration-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.9fr);gap:24px;align-items:start}
+.inspiration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.inspire-card{aspect-ratio: .63;min-width:0;overflow:hidden;position:relative;display:flex;align-items:flex-end;text-align:left;border:1px solid #292929;border-radius:20px;background:var(--scene-bg,#28222a);padding:17px;color:white;font-weight:800;font-size:clamp(13px,1.3vw,19px);text-shadow:0 2px 12px #000d}
+.inspire-card:before,.scene-preview:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 64% 28%,var(--scene-glow,#b18c7f88),transparent 40%),linear-gradient(165deg,transparent 30%,#000a 100%);pointer-events:none}
+.inspire-card span{position:relative;z-index:1}
+.inspire-card[aria-pressed=true]{outline:3px solid white;outline-offset:2px}
+.inspire-card[aria-pressed=true]:after{content:"✓";position:absolute;right:12px;top:12px;border-radius:50%;background:white;color:#141414;width:28px;height:28px;display:grid;place-items:center;font-size:17px;text-shadow:none}
+.inspire-panel{background:#111;border:1px solid #242424;border-radius:23px;padding:18px;position:sticky;top:20px}
+.inspire-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.inspire-heading strong{font-size:18px}.inspire-tag{font-size:12px;border-radius:30px;background:#303030;padding:7px 11px;color:#ddd}
+.inspire-thumb{width:46px;height:46px;border-radius:10px;background:var(--scene-bg,#333);flex-shrink:0}
+.inspire-prompt{display:block;width:100%;min-height:125px;resize:vertical;border:1px solid #444;border-radius:15px;background:#181818;color:white;padding:14px;font:15px/1.5 Arial,Helvetica,sans-serif}
+.inspire-count{text-align:right;color:#999;font-size:12px;margin:6px 0 18px}
+.inspire-label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+.scene-preview{position:relative;height:126px;overflow:hidden;background:var(--scene-bg,#353035);border:1px solid #454545;border-radius:14px;margin-bottom:16px}
+.scene-preview span{position:absolute;bottom:10px;left:14px;font-size:12px;color:#fff;z-index:1}
+.inspire-setting{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #333;padding:13px 0;color:#ddd;font-size:14px}
+.inspire-setting select{min-width:140px;width:55%;border-radius:11px;border:1px solid #393939;background:#1b1b1b;color:white;padding:10px;font:inherit}
+.inspire-action{border:0;border-radius:14px;width:100%;padding:16px;background:#f5f5f5;color:#111;font-size:17px;font-weight:700;margin-top:15px}
+.inspire-action:hover{background:#ddd}
+.inspire-note{font-size:12px;color:#a2a2a2;line-height:1.5}
+.image-deck{max-width:1060px;margin:auto}
+.deck-back{background:none;border:1px solid #555;color:white;border-radius:12px;padding:11px 16px;margin-bottom:24px}
+.deck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.65fr);gap:28px}
+.deck-preview{min-height:280px;border:1px solid #333;border-radius:18px;padding:20px;background:linear-gradient(145deg,#1a1a1a,#101010);color:#aaa}
+.deck-prompt{width:100%;min-height:180px;resize:vertical;background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:15px;color:white;font:15px/1.5 Arial,sans-serif}
+.deck-field{display:flex;flex-direction:column;gap:7px;font-size:13px;margin-bottom:16px;color:#bbb}
+.deck-field select{background:#1b1b1b;color:white;border:1px solid #444;border-radius:10px;padding:12px}
+.deck-status{color:#bbb;font-size:13px;line-height:1.6}
+@media(max-width:1100px){.inspiration-layout{grid-template-columns:1fr}.inspire-panel{position:static}}
+@media(max-width:680px){.inspiration-view,.image-deck{padding:18px 14px;border-radius:12px;min-height:0}.inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspire-card{border-radius:14px}.deck-layout{grid-template-columns:1fr}.inspire-panel{padding:14px}.inspire-setting select{min-width:0}}
+
+
+/* Actual hosted Midnight Heat photographs; preserve original Synthkiss layouts elsewhere */
+.inspire-card.has-photo{background-color:#161616;background-size:cover;background-position:center}
+.inspire-card.has-photo:before{background:linear-gradient(180deg,transparent 40%,#000b 100%)}
+.inspire-thumb.has-photo,.scene-preview.has-photo{background-size:cover;background-position:center}
+.scene-preview.has-photo:before{background:linear-gradient(180deg,transparent 55%,#0009)}
+.inspire-reference-options{display:flex;gap:9px;margin:-5px 0 15px}
+.inspire-reference-options button{border:2px solid transparent;padding:0;background:#171717;border-radius:10px;overflow:hidden;flex:1;min-width:0;height:89px;position:relative}
+.inspire-reference-options button[aria-pressed=true]{border-color:#fafafa}
+.inspire-reference-options img{display:block;width:100%;height:100%;object-fit:cover}
+.inspire-reference-options button span{position:absolute;bottom:4px;left:6px;padding:3px 5px;border-radius:5px;background:#0009;color:white;font-size:10px}
+.scene-preview .clear-reference{position:absolute;z-index:2;right:9px;top:9px;background:#171717bb;color:#fff;border:1px solid #9998;border-radius:100%;width:29px;height:29px;font-size:20px}
+.scene-preview.no-reference{background:#191919!important;display:grid;place-items:center;color:#aaa}
+.scene-preview.no-reference:before{display:none}
+.deck-reference-image{max-height:400px;max-width:100%;width:100%;object-fit:contain;border:1px solid #333;border-radius:14px;background:#111}
+.deck-ref-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0}
+.deck-ref-controls button{background:#252525;color:white;border:1px solid #555;border-radius:9px;padding:9px 12px}
+.deck-ref-controls label{font-size:13px;font-weight:700}
+@media(max-width:680px){.inspire-reference-options button{height:72px}.deck-reference-image{max-height:300px}}
 </style>
 </head>
 <body>
@@ -88,6 +144,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <a class="brand" href="#home" aria-label="Synthkiss home"><img src="assets/kiss.svg" alt="" width="44" height="30"></a>
 <nav aria-label="Main navigation">
 <a class="nav-link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><span>Home</span></a>
+<a class="nav-link" href="#inspiration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Inspiration</span></a>
 <a class="nav-link" href="#image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Image</span></a>
 <a class="nav-link" href="#image-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m10 8 6 4-6 4Z"/></svg><span>Image to Video</span></a>
 <a class="nav-link" href="#video-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="m16 10 6-4v12l-6-4M7 9l5 3-5 3Z"/></svg><span>Video to Video</span></a>
@@ -98,6 +155,38 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <section id="home-view" aria-label="Synthkiss home">
 <div class="identity"><img src="assets/kiss.svg" alt="" width="72" height="44"><h1>SYNTHKISS</h1></div>
 <div class="templates" id="templates" aria-label="Template workspace"><p class="template-eyebrow">THE SCENE ARCHIVE / 002 FILMS</p><div id="home-template"></div></div>
+</section>
+
+<section id="inspiration-view" class="inspiration-view" hidden aria-labelledby="inspiration-title">
+  <h1 id="inspiration-title">Inspiration</h1><p class="inspiration-sub">Curated scenes to start your next creation.</p>
+  <div class="inspiration-layout">
+    <div class="inspiration-grid" id="inspiration-grid" aria-label="Select a scene"></div>
+    <div class="inspire-panel">
+      <div class="inspire-heading"><div class="inspire-thumb" id="inspire-thumb"></div><strong id="inspire-title">MIDNIGHT HEAT</strong><span class="inspire-tag">Inspiration</span></div>
+      <label for="inspire-prompt" class="inspire-label">Scene prompt</label><textarea id="inspire-prompt" class="inspire-prompt" maxlength="500"></textarea>
+      <div class="inspire-count"><span id="inspire-count">0</span> / 500</div>
+      <span class="inspire-label">Scene Reference · Choose an angle</span><div class="inspire-reference-options" id="inspire-reference-options" aria-label="Midnight Heat photo angles"></div><div class="scene-preview" id="inspire-scene-preview" role="img" aria-label="Selected scene reference"><button class="clear-reference" type="button" id="inspire-remove-reference" aria-label="Remove scene reference">×</button><span id="inspire-scene-label">MIDNIGHT HEAT</span></div>
+      <div class="inspire-setting"><label for="inspire-model">Model</label><select id="inspire-model"><option value="Seedream 5.5">Seedream 5.5 (planned)</option><option value="PV Still">PV Still (planned)</option></select></div>
+      <div class="inspire-setting"><label for="inspire-mood">Mood</label><select id="inspire-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></div>
+      <div class="inspire-setting"><label for="inspire-ratio">Aspect Ratio</label><select id="inspire-ratio"><option>4:5</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
+      <button id="inspire-use" class="inspire-action" type="button">Open in Image Studio</button>
+      <p class="inspire-note">Opens the Image workspace with your prompt and settings. No image is generated or charged here. Midnight Heat uses the supplied real scene photos. Other scenes are previews awaiting their approved artwork.</p>
+    </div>
+  </div>
+</section>
+<section id="image-deck-view" class="image-deck" hidden aria-labelledby="image-deck-title">
+  <button type="button" class="deck-back" id="deck-back">← Back to Inspiration</button>
+  <h1 id="image-deck-title">Image Studio</h1><p class="inspiration-sub">Edit your starting point before creating.</p>
+  <div class="deck-layout"><div>
+    <label class="inspire-label" for="deck-prompt">Prompt</label><textarea id="deck-prompt" class="deck-prompt" maxlength="500"></textarea>
+    <p class="deck-status" id="deck-scene-status">No inspiration selected.</p><div class="deck-ref-controls"><label>Scene Reference</label><button type="button" id="deck-remove-reference">Remove reference</button></div><img id="deck-reference-image" class="deck-reference-image" hidden alt="Selected scene reference"><div class="deck-preview" style="min-height:130px;margin-top:18px">Generated image will appear here once Synthkiss generation is connected.</div>
+  </div><div>
+    <label class="deck-field">Model<select id="deck-model"><option>Seedream 5.5</option><option>PV Still</option></select></label>
+    <label class="deck-field">Mood<select id="deck-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></label>
+    <label class="deck-field">Aspect Ratio<select id="deck-ratio"><option>4:5</option><option>9:16</option><option>1:1</option><option>16:9</option></select></label>
+    <button class="inspire-action" disabled type="button" title="Generation backend and billing are not connected">Generate · Coming soon</button>
+    <p class="deck-status" role="status">Generation is not connected. No credits will be charged.</p>
+  </div></div>
 </section>
 <section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><div id="template-tool-view" hidden></div></section>
 </main>
@@ -216,13 +305,82 @@ function positionTemplate(onTool){
   if(!document.hidden)templateLoop.play().catch(()=>{});
 }
 
+
+const inspirations=[
+{id:'midnight-heat',title:'MIDNIGHT HEAT',bg:'linear-gradient(150deg,#0f2537,#384751 49%,#9b653a)',glow:'#bda28b88',image:"https://v3b.fal.media/files/b/0ab3ad60/y6G1mcGt8WEvbYDJyDQyQ_hf_20261123_151818_35bee042-f534-41b4-aaa9-e8079834351a.png",references:["https://v3b.fal.media/files/b/0ab3ad60/y6G1mcGt8WEvbYDJyDQyQ_hf_20261123_151818_35bee042-f534-41b4-aaa9-e8079834351a.png","https://v3b.fal.media/files/b/0ab3ad61/5mLyFDnQgt9U_ok10kCp2_hf_20261123_153627_0086eac2-b3dc-4675-be42-bd4e3b048098.png","https://v3b.fal.media/files/b/0ab3ad61/ItP3dNjf3lTRLzTRLSRiJ_parallel-vision-1cc66d5c-6632-4b59-b644-4ba06c546cd8.png"],prompt:'Cinematic blonde model beside a luxury convertible on a moonlit coastal road. Night, deep blue sky, amber interior, editorial photography, realistic.',mood:'None',ratio:'4:5'},
+{id:'superclub',title:'SUPERCLUB',bg:'linear-gradient(145deg,#250d18,#8a293a 60%,#0b0c19)',glow:'#ef476388',prompt:'Intimate after-hours club portrait, red strobes, damp dark hair, black sunglasses, crowded underground dance floor, raw candid 35mm photography.',mood:'Night Flash',ratio:'4:5'},
+{id:'private-jet',title:'PRIVATE JET',bg:'linear-gradient(140deg,#554638,#a88d73,#24211e)',glow:'#e3bc9888',prompt:'Adult fashion model in a luxurious private jet cabin, cream leather seating, warm cinematic natural light, modern editorial composition, realistic analog texture.',mood:'Fashion Editorial',ratio:'4:5'},
+{id:'metro-blonde',title:'METRO BLONDE',bg:'linear-gradient(130deg,#1b2a31,#74636c,#15111c)',glow:'#b99aad88',prompt:'Blonde model wearing black sunglasses and a textured coat in a neon-lit underground station, candid close-up, purple bokeh, atmospheric urban night.',mood:'Fashion Editorial',ratio:'4:5'},
+{id:'after-rave',title:'AFTER RAVE',bg:'linear-gradient(150deg,#32112d,#873a67,#15152a)',glow:'#d262bb88',prompt:'Underground club after-hours crowd, hands raised beneath smoky violet and red lights, imperfect analog flash photography, raw communal energy.',mood:'Night Flash',ratio:'9:16'},
+{id:'desert-drive',title:'DESERT DRIVE',bg:'linear-gradient(140deg,#715444,#b98669,#292733)',glow:'#e9bd9e88',prompt:'Adult fashion model beside a vintage car on a deserted road at golden hour, rocky desert landscape, cinematic wind, realistic editorial film grain.',mood:'Fashion Editorial',ratio:'4:5'}];
+let chosenInspiration=inspirations[0];
+let selectedReference=chosenInspiration.references[0];
+const refOptions=document.getElementById('inspire-reference-options');
+const scenePreview=document.getElementById('inspire-scene-preview');
+function paintReference(){
+ const available=Boolean(selectedReference);
+ scenePreview.classList.toggle('has-photo',available);
+ scenePreview.classList.toggle('no-reference',!available);
+ scenePreview.style.backgroundImage=available?'url("'+selectedReference+'")':'';
+ document.getElementById('inspire-scene-label').textContent=available?chosenInspiration.title:'No reference selected';
+ document.getElementById('inspire-remove-reference').hidden=!available;
+ refOptions.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.url===selectedReference)));
+}
+function selectReference(url){selectedReference=url;paintReference();}
+document.getElementById('inspire-remove-reference').addEventListener('click',()=>selectReference(null));
+document.getElementById('deck-remove-reference').addEventListener('click',()=>{selectedReference=null;document.getElementById('deck-reference-image').hidden=true;document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+'. Reference removed.';paintReference();});
+const inspGrid=document.getElementById('inspiration-grid');
+const inspPrompt=document.getElementById('inspire-prompt');
+function setInspiration(item){
+ chosenInspiration=item;
+ inspGrid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===item.id)));
+ document.getElementById('inspire-title').textContent=item.title;
+
+ selectedReference=item.references?.[0]||item.image||null;
+ const thumb=document.getElementById('inspire-thumb');
+ thumb.classList.toggle('has-photo',Boolean(item.image));
+ thumb.style.backgroundImage=item.image?'url("'+item.image+'")':item.bg;
+ refOptions.replaceChildren();
+ for(const [index,url] of (item.references||[item.image].filter(Boolean)).entries()){
+  const button=document.createElement('button');button.type='button';button.dataset.url=url;button.setAttribute('aria-label','Choose scene angle '+(index+1));
+  const img=document.createElement('img');img.src=url;img.loading='lazy';img.alt='Midnight Heat angle '+(index+1);
+  const num=document.createElement('span');num.textContent=String(index+1);
+  button.append(img,num);button.addEventListener('click',()=>selectReference(url));refOptions.append(button);
+ }
+ refOptions.hidden=refOptions.childElementCount===0;
+ scenePreview.style.setProperty('--scene-bg',item.bg);paintReference();
+ inspPrompt.value=item.prompt;document.getElementById('inspire-count').textContent=item.prompt.length;
+ document.getElementById('inspire-mood').value=item.mood;
+ document.getElementById('inspire-ratio').value=item.ratio;
+}
+for(const item of inspirations){
+ const b=document.createElement('button');b.type='button';b.className='inspire-card';b.dataset.id=item.id;
+ b.style.setProperty('--scene-bg',item.bg);b.style.setProperty('--scene-glow',item.glow);
+ if(item.image){b.classList.add('has-photo');b.style.backgroundImage='url("'+item.image+'")';}
+ const label=document.createElement('span');label.textContent=item.title;b.append(label);
+ b.addEventListener('click',()=>setInspiration(item));inspGrid.append(b);
+}
+inspPrompt.addEventListener('input',()=>document.getElementById('inspire-count').textContent=inspPrompt.value.length);
+setInspiration(chosenInspiration);
+function populateImageDeck(){
+ document.getElementById('deck-prompt').value=inspPrompt.value;
+ document.getElementById('deck-model').value=document.getElementById('inspire-model').value;
+ document.getElementById('deck-mood').value=document.getElementById('inspire-mood').value;
+ document.getElementById('deck-ratio').value=document.getElementById('inspire-ratio').value;
+ const deckImage=document.getElementById('deck-reference-image');deckImage.hidden=!selectedReference;
+ if(selectedReference)deckImage.src=selectedReference;else deckImage.removeAttribute('src');
+ document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
+}
+document.getElementById('inspire-use').addEventListener('click',()=>{populateImageDeck();location.hash='#image';});
+document.getElementById('deck-back').addEventListener('click',()=>location.hash='#inspiration');
+
 const sidebar=document.getElementById('sidebar');
 const toggle=document.querySelector('.menu-toggle');
 const scrim=document.querySelector('.scrim');
 const links=[...document.querySelectorAll('.nav-link')];
 const mobile=matchMedia('(max-width:680px)');
 function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';document.getElementById('home-view').hidden=!home;document.getElementById('tool-view').hidden=home;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();}menu(false);}
+function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();}menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
 sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
