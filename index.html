@@ -163,6 +163,37 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .ti-selected-preview img{width:100%;height:100%;object-fit:cover}
 @media(max-width:1080px){.ti-layout{grid-template-columns:1fr}.ti-editor{position:static}.ti-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.text-image-browser{padding:14px}.ti-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ti-card-content{padding:11px}.ti-card-content strong{font-size:12px}}
+
+/* White, gallery-first Text to Image discovery. Image Studio is a separate view. */
+.workspace:has(#text-image-browser:not([hidden])){padding-top:56px;padding-left:36px;padding-right:36px}
+.text-image-browser{background:transparent;color:#211d1b;border-radius:0;min-height:calc(100svh - 116px);padding:0}
+.text-image-browser h1{font:600 clamp(29px,3vw,39px)/1.13 Arial,Helvetica,sans-serif;letter-spacing:-.045em}
+.text-image-browser .ti-lead{color:#857d76;font-size:13px;margin:9px 0 26px}
+.text-image-browser .ti-layout{display:block}
+.text-image-browser .ti-editor{display:none}
+.text-image-browser .ti-toolbar{gap:12px;margin-bottom:22px}
+.text-image-browser .ti-toolbar input{background:#fff;border:1px solid #e7e0d9;color:#241f1d;flex:0 1 340px;min-width:170px;height:40px;border-radius:12px;font-size:13px}
+.text-image-browser .ti-toolbar input::placeholder{color:#98918b}
+.text-image-browser .ti-toolbar select{background:#fff;border:1px solid #e7e0d9;color:#36302d;height:40px;border-radius:12px;font-size:12px}
+.text-image-browser .ti-toolbar .ti-help{color:#8d8681}
+.text-image-browser .ti-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:13px;align-items:start}
+.text-image-browser .ti-card{aspect-ratio:3/4;border:0;border-radius:13px;background:#f0ebe6;box-shadow:none;max-width:none}
+.text-image-browser .ti-card img{object-fit:cover}
+.text-image-browser .ti-card::after{inset:58% 0 0;background:linear-gradient(transparent,#0009)}
+.text-image-browser .ti-card-content{padding:12px;gap:4px}
+.text-image-browser .ti-card-content strong{font-size:12px;letter-spacing:.01em}
+.text-image-browser .ti-card-content small{font-size:10px;color:#e6e1db}
+.text-image-browser .ti-card[aria-pressed=true]{outline:2px solid #25211f;outline-offset:3px}
+.text-image-browser .ti-card[aria-pressed=true]::before{background:#fff}
+.text-image-browser .ti-empty{background:#faf8f6;color:#817971;border-color:#e6e0da;grid-column:1/-1;min-height:165px}
+.text-image-browser .ti-help{color:#8c847d}
+@media(min-width:1500px){.text-image-browser .ti-gallery{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
+@media(max-width:680px){
+ .workspace:has(#text-image-browser:not([hidden])){padding:95px 17px 32px}
+ .text-image-browser .ti-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .text-image-browser .ti-toolbar input{flex:1 1 100%;width:100%}
+ .text-image-browser .ti-card{border-radius:12px}
+}
 </style>
 </head>
 <body>
@@ -206,7 +237,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 </section>
 
 <section class="text-image-browser" id="text-image-browser" hidden aria-labelledby="ti-title">
-<h1 id="ti-title">Text to Image</h1><p class="ti-lead">Choose a scene to start creating, or write your own prompt. Templates load into Image Studio before generation.</p>
+<h1 id="ti-title">Text to Image</h1><p class="ti-lead">Explore the image archive. Select a scene to save your starting point.</p>
 <div class="ti-layout">
   <div class="ti-editor">
     <label for="ti-prompt">Prompt</label><textarea id="ti-prompt" maxlength="500" placeholder="Describe the image you want to create..."></textarea>
@@ -220,7 +251,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
   <div>
     <div class="ti-toolbar"><input id="ti-search" type="search" placeholder="Search scene templates" aria-label="Search scene templates"><select id="ti-category" aria-label="Filter templates by category"><option value="All">All scenes</option><option>Night</option><option>Fashion</option><option>Editorial</option><option>Travel</option></select><span id="ti-count" class="ti-help"></span></div>
     <div class="ti-gallery" id="ti-gallery" aria-label="Text to Image scene templates"></div>
-    <p class="ti-help">The gallery expands as approved SFW photographs are added. No example screenshot images are copied into the catalog.</p>
+    <p class="ti-help">A growing collection of curated SFW scenes.</p>
   </div>
 </div>
 </section>
