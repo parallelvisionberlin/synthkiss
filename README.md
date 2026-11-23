@@ -1,5 +1,11 @@
 # SYNTHKISS
 
+## 2026-11-23: Published video templates
+- Film 001: **Shoreline**, owner-supplied five-second MP4; kept unchanged.
+- Film 002: **Altitude**, owner-supplied five-second 560×752 H.264 MP4 of a woman in an aircraft cabin, uploaded to a dedicated fal public media URL and added to the live-branch Home and Image to Video gallery.
+- Both cards open the same dynamic video preview / local-photo preparation dialog. No paid face swap is enabled in production; the identity-gated Face Swap implementation remains a separate draft PR (#3).
+- Main source update: `f35fa65631b168707626812f2fe42b85be544627`. JavaScript syntax and archive/navigation invariants checked at edit time. Live Cloudflare deployment has not been independently confirmed.
+
 Independent template-first AI marketplace prototype.
 
 ## Current project checkpoint: 2026-11-11
