@@ -115,6 +115,25 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 @media(max-width:1100px){.inspiration-layout{grid-template-columns:1fr}.inspire-panel{position:static}}
 @media(max-width:680px){.inspiration-view,.image-deck{padding:18px 14px;border-radius:12px;min-height:0}.inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspire-card{border-radius:14px}.deck-layout{grid-template-columns:1fr}.inspire-panel{padding:14px}.inspire-setting select{min-width:0}}
 
+
+/* Actual hosted Midnight Heat photographs; preserve original Synthkiss layouts elsewhere */
+.inspire-card.has-photo{background-color:#161616;background-size:cover;background-position:center}
+.inspire-card.has-photo:before{background:linear-gradient(180deg,transparent 40%,#000b 100%)}
+.inspire-thumb.has-photo,.scene-preview.has-photo{background-size:cover;background-position:center}
+.scene-preview.has-photo:before{background:linear-gradient(180deg,transparent 55%,#0009)}
+.inspire-reference-options{display:flex;gap:9px;margin:-5px 0 15px}
+.inspire-reference-options button{border:2px solid transparent;padding:0;background:#171717;border-radius:10px;overflow:hidden;flex:1;min-width:0;height:89px;position:relative}
+.inspire-reference-options button[aria-pressed=true]{border-color:#fafafa}
+.inspire-reference-options img{display:block;width:100%;height:100%;object-fit:cover}
+.inspire-reference-options button span{position:absolute;bottom:4px;left:6px;padding:3px 5px;border-radius:5px;background:#0009;color:white;font-size:10px}
+.scene-preview .clear-reference{position:absolute;z-index:2;right:9px;top:9px;background:#171717bb;color:#fff;border:1px solid #9998;border-radius:100%;width:29px;height:29px;font-size:20px}
+.scene-preview.no-reference{background:#191919!important;display:grid;place-items:center;color:#aaa}
+.scene-preview.no-reference:before{display:none}
+.deck-reference-image{max-height:400px;max-width:100%;width:100%;object-fit:contain;border:1px solid #333;border-radius:14px;background:#111}
+.deck-ref-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0}
+.deck-ref-controls button{background:#252525;color:white;border:1px solid #555;border-radius:9px;padding:9px 12px}
+.deck-ref-controls label{font-size:13px;font-weight:700}
+@media(max-width:680px){.inspire-reference-options button{height:72px}.deck-reference-image{max-height:300px}}
 </style>
 </head>
 <body>
@@ -146,12 +165,12 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
       <div class="inspire-heading"><div class="inspire-thumb" id="inspire-thumb"></div><strong id="inspire-title">MIDNIGHT HEAT</strong><span class="inspire-tag">Inspiration</span></div>
       <label for="inspire-prompt" class="inspire-label">Scene prompt</label><textarea id="inspire-prompt" class="inspire-prompt" maxlength="500"></textarea>
       <div class="inspire-count"><span id="inspire-count">0</span> / 500</div>
-      <span class="inspire-label">Scene Reference</span><div class="scene-preview" id="inspire-scene-preview" role="img" aria-label="Selected inspiration color study"><span id="inspire-scene-label">MIDNIGHT HEAT</span></div>
+      <span class="inspire-label">Scene Reference · Choose an angle</span><div class="inspire-reference-options" id="inspire-reference-options" aria-label="Midnight Heat photo angles"></div><div class="scene-preview" id="inspire-scene-preview" role="img" aria-label="Selected scene reference"><button class="clear-reference" type="button" id="inspire-remove-reference" aria-label="Remove scene reference">×</button><span id="inspire-scene-label">MIDNIGHT HEAT</span></div>
       <div class="inspire-setting"><label for="inspire-model">Model</label><select id="inspire-model"><option value="Seedream 5.5">Seedream 5.5 (planned)</option><option value="PV Still">PV Still (planned)</option></select></div>
       <div class="inspire-setting"><label for="inspire-mood">Mood</label><select id="inspire-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></div>
       <div class="inspire-setting"><label for="inspire-ratio">Aspect Ratio</label><select id="inspire-ratio"><option>4:5</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
       <button id="inspire-use" class="inspire-action" type="button">Open in Image Studio</button>
-      <p class="inspire-note">Opens the Image workspace with your prompt and settings. No image is generated or charged here. Scene visuals are design placeholders until approved reference media is added.</p>
+      <p class="inspire-note">Opens the Image workspace with your prompt and settings. No image is generated or charged here. Midnight Heat uses the supplied real scene photos. Other scenes are previews awaiting their approved artwork.</p>
     </div>
   </div>
 </section>
@@ -160,8 +179,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
   <h1 id="image-deck-title">Image Studio</h1><p class="inspiration-sub">Edit your starting point before creating.</p>
   <div class="deck-layout"><div>
     <label class="inspire-label" for="deck-prompt">Prompt</label><textarea id="deck-prompt" class="deck-prompt" maxlength="500"></textarea>
-    <p class="deck-status" id="deck-scene-status">No inspiration selected.</p>
-    <div class="deck-preview">Output preview will appear here when Synthkiss generation is connected.</div>
+    <p class="deck-status" id="deck-scene-status">No inspiration selected.</p><div class="deck-ref-controls"><label>Scene Reference</label><button type="button" id="deck-remove-reference">Remove reference</button></div><img id="deck-reference-image" class="deck-reference-image" hidden alt="Selected scene reference"><div class="deck-preview" style="min-height:130px;margin-top:18px">Generated image will appear here once Synthkiss generation is connected.</div>
   </div><div>
     <label class="deck-field">Model<select id="deck-model"><option>Seedream 5.5</option><option>PV Still</option></select></label>
     <label class="deck-field">Mood<select id="deck-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></label>
@@ -289,21 +307,48 @@ function positionTemplate(onTool){
 
 
 const inspirations=[
-{id:'midnight-heat',title:'MIDNIGHT HEAT',bg:'linear-gradient(150deg,#0f2537,#384751 49%,#9b653a)',glow:'#bda28b88',prompt:'Cinematic blonde model beside a luxury convertible on a moonlit coastal road. Night, deep blue sky, amber interior, editorial photography, realistic.',mood:'None',ratio:'4:5'},
+{id:'midnight-heat',title:'MIDNIGHT HEAT',bg:'linear-gradient(150deg,#0f2537,#384751 49%,#9b653a)',glow:'#bda28b88',image:"https://v3b.fal.media/files/b/0ab3ad60/y6G1mcGt8WEvbYDJyDQyQ_hf_20261123_151818_35bee042-f534-41b4-aaa9-e8079834351a.png",references:["https://v3b.fal.media/files/b/0ab3ad60/y6G1mcGt8WEvbYDJyDQyQ_hf_20261123_151818_35bee042-f534-41b4-aaa9-e8079834351a.png","https://v3b.fal.media/files/b/0ab3ad61/5mLyFDnQgt9U_ok10kCp2_hf_20261123_153627_0086eac2-b3dc-4675-be42-bd4e3b048098.png","https://v3b.fal.media/files/b/0ab3ad61/ItP3dNjf3lTRLzTRLSRiJ_parallel-vision-1cc66d5c-6632-4b59-b644-4ba06c546cd8.png"],prompt:'Cinematic blonde model beside a luxury convertible on a moonlit coastal road. Night, deep blue sky, amber interior, editorial photography, realistic.',mood:'None',ratio:'4:5'},
 {id:'superclub',title:'SUPERCLUB',bg:'linear-gradient(145deg,#250d18,#8a293a 60%,#0b0c19)',glow:'#ef476388',prompt:'Intimate after-hours club portrait, red strobes, damp dark hair, black sunglasses, crowded underground dance floor, raw candid 35mm photography.',mood:'Night Flash',ratio:'4:5'},
 {id:'private-jet',title:'PRIVATE JET',bg:'linear-gradient(140deg,#554638,#a88d73,#24211e)',glow:'#e3bc9888',prompt:'Adult fashion model in a luxurious private jet cabin, cream leather seating, warm cinematic natural light, modern editorial composition, realistic analog texture.',mood:'Fashion Editorial',ratio:'4:5'},
 {id:'metro-blonde',title:'METRO BLONDE',bg:'linear-gradient(130deg,#1b2a31,#74636c,#15111c)',glow:'#b99aad88',prompt:'Blonde model wearing black sunglasses and a textured coat in a neon-lit underground station, candid close-up, purple bokeh, atmospheric urban night.',mood:'Fashion Editorial',ratio:'4:5'},
 {id:'after-rave',title:'AFTER RAVE',bg:'linear-gradient(150deg,#32112d,#873a67,#15152a)',glow:'#d262bb88',prompt:'Underground club after-hours crowd, hands raised beneath smoky violet and red lights, imperfect analog flash photography, raw communal energy.',mood:'Night Flash',ratio:'9:16'},
 {id:'desert-drive',title:'DESERT DRIVE',bg:'linear-gradient(140deg,#715444,#b98669,#292733)',glow:'#e9bd9e88',prompt:'Adult fashion model beside a vintage car on a deserted road at golden hour, rocky desert landscape, cinematic wind, realistic editorial film grain.',mood:'Fashion Editorial',ratio:'4:5'}];
 let chosenInspiration=inspirations[0];
+let selectedReference=chosenInspiration.references[0];
+const refOptions=document.getElementById('inspire-reference-options');
+const scenePreview=document.getElementById('inspire-scene-preview');
+function paintReference(){
+ const available=Boolean(selectedReference);
+ scenePreview.classList.toggle('has-photo',available);
+ scenePreview.classList.toggle('no-reference',!available);
+ scenePreview.style.backgroundImage=available?'url("'+selectedReference+'")':'';
+ document.getElementById('inspire-scene-label').textContent=available?chosenInspiration.title:'No reference selected';
+ document.getElementById('inspire-remove-reference').hidden=!available;
+ refOptions.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.url===selectedReference)));
+}
+function selectReference(url){selectedReference=url;paintReference();}
+document.getElementById('inspire-remove-reference').addEventListener('click',()=>selectReference(null));
+document.getElementById('deck-remove-reference').addEventListener('click',()=>{selectedReference=null;document.getElementById('deck-reference-image').hidden=true;document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+'. Reference removed.';paintReference();});
 const inspGrid=document.getElementById('inspiration-grid');
 const inspPrompt=document.getElementById('inspire-prompt');
 function setInspiration(item){
  chosenInspiration=item;
  inspGrid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===item.id)));
  document.getElementById('inspire-title').textContent=item.title;
- document.getElementById('inspire-scene-label').textContent=item.title;
- for(const node of [document.getElementById('inspire-thumb'),document.getElementById('inspire-scene-preview')])node.style.setProperty('--scene-bg',item.bg);
+
+ selectedReference=item.references?.[0]||item.image||null;
+ const thumb=document.getElementById('inspire-thumb');
+ thumb.classList.toggle('has-photo',Boolean(item.image));
+ thumb.style.backgroundImage=item.image?'url("'+item.image+'")':item.bg;
+ refOptions.replaceChildren();
+ for(const [index,url] of (item.references||[item.image].filter(Boolean)).entries()){
+  const button=document.createElement('button');button.type='button';button.dataset.url=url;button.setAttribute('aria-label','Choose scene angle '+(index+1));
+  const img=document.createElement('img');img.src=url;img.loading='lazy';img.alt='Midnight Heat angle '+(index+1);
+  const num=document.createElement('span');num.textContent=String(index+1);
+  button.append(img,num);button.addEventListener('click',()=>selectReference(url));refOptions.append(button);
+ }
+ refOptions.hidden=refOptions.childElementCount===0;
+ scenePreview.style.setProperty('--scene-bg',item.bg);paintReference();
  inspPrompt.value=item.prompt;document.getElementById('inspire-count').textContent=item.prompt.length;
  document.getElementById('inspire-mood').value=item.mood;
  document.getElementById('inspire-ratio').value=item.ratio;
@@ -311,6 +356,7 @@ function setInspiration(item){
 for(const item of inspirations){
  const b=document.createElement('button');b.type='button';b.className='inspire-card';b.dataset.id=item.id;
  b.style.setProperty('--scene-bg',item.bg);b.style.setProperty('--scene-glow',item.glow);
+ if(item.image){b.classList.add('has-photo');b.style.backgroundImage='url("'+item.image+'")';}
  const label=document.createElement('span');label.textContent=item.title;b.append(label);
  b.addEventListener('click',()=>setInspiration(item));inspGrid.append(b);
 }
@@ -321,7 +367,9 @@ function populateImageDeck(){
  document.getElementById('deck-model').value=document.getElementById('inspire-model').value;
  document.getElementById('deck-mood').value=document.getElementById('inspire-mood').value;
  document.getElementById('deck-ratio').value=document.getElementById('inspire-ratio').value;
- document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+'. Scene reference is a visual placeholder, not a generation asset.';
+ const deckImage=document.getElementById('deck-reference-image');deckImage.hidden=!selectedReference;
+ if(selectedReference)deckImage.src=selectedReference;else deckImage.removeAttribute('src');
+ document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
 }
 document.getElementById('inspire-use').addEventListener('click',()=>{populateImageDeck();location.hash='#image';});
 document.getElementById('deck-back').addEventListener('click',()=>location.hash='#inspiration');
