@@ -74,6 +74,10 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .template-step-button:hover{background:#49352f}
 @media(max-width:680px){.templates{margin:36px auto 0}.template-showcase{grid-template-columns:1fr;gap:19px}.template-video-button{max-width:290px;margin:auto}.template-details{max-width:300px;margin:auto}.template-heading{font-size:39px}.template-dialog-inner{display:block;padding:13px}.template-dialog-player{height:min(42vh,410px);aspect-ratio:auto}.template-dialog-content{padding:10px}.template-dialog-content h2{font-size:33px;margin:6px 0}.template-dialog-close{position:absolute;right:20px;top:20px;border-radius:50%;width:37px;height:37px;color:white;background:#17110dbf}}
 
+.template-archive{display:grid;gap:34px}
+.template-archive .template-showcase{padding-bottom:30px;border-bottom:1px solid var(--line)}
+.template-archive .template-showcase:last-child{border-bottom:0}
+@media(max-width:680px){.template-archive{gap:26px}}
 </style>
 </head>
 <body>
@@ -93,19 +97,19 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <main class="workspace" id="workspace" tabindex="-1">
 <section id="home-view" aria-label="Synthkiss home">
 <div class="identity"><img src="assets/kiss.svg" alt="" width="72" height="44"><h1>SYNTHKISS</h1></div>
-<div class="templates" id="templates" aria-label="Template workspace"><p class="template-eyebrow">THE SCENE ARCHIVE / 001</p><div id="home-template"></div></div>
+<div class="templates" id="templates" aria-label="Template workspace"><p class="template-eyebrow">THE SCENE ARCHIVE / 002 FILMS</p><div id="home-template"></div></div>
 </section>
 <section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><div id="template-tool-view" hidden></div></section>
 </main>
 
 <dialog id="template-dialog" class="template-dialog" aria-labelledby="template-dialog-title">
   <div class="template-dialog-inner">
-    <video id="template-dialog-player" class="template-dialog-player" playsinline preload="none" controls aria-label="Shoreline video template preview"></video>
+    <video id="template-dialog-player" class="template-dialog-player" playsinline preload="none" controls aria-label="Selected video template preview"></video>
     <div class="template-dialog-content">
       <button class="template-dialog-close" id="template-dialog-close" type="button" aria-label="Close scene">×</button>
-      <span class="template-eyebrow">SYNTHKISS / FILM 001</span>
+      <span class="template-eyebrow" id="template-film-number">SYNTHKISS / FILM 001</span>
       <h2 id="template-dialog-title">Shoreline</h2>
-      <p>Five-second original AI-character scene. Choose a photo of yourself to try the public preparation flow.</p>
+      <p id="template-film-description">Five-second original AI-character scene. Choose a photo of yourself to try the public preparation flow.</p>
       <label class="template-upload">Select your photo
         <input id="template-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Select your own face photo">
       </label>
@@ -135,19 +139,50 @@ templateCard.innerHTML=
  '<button type="button" class="template-try" id="template-try">Try this scene</button></div>';
 const templateLoop=templateCard.querySelector('#template-card-video');
 templateLoop.src=firstTemplate.previewVideo;
+const secondTemplate=Object.freeze({
+  id:'altitude-002',title:'Altitude',number:'002',durationSeconds:5.056,
+  description:'A private cabin, a slow camera reveal, and an unforgettable gaze.',
+  details:'Original five-second cinematic portrait in a private aircraft cabin. Choose your own photo to try the public preparation flow.',
+  previewVideo:"https://v3b.fal.media/files/b/0ab38da6/h3_Rp6DzE6Psh4yPwNTWf_ebb91cc4-c9be-478b-9fe2-a5b685209498%281%29.mp4"
+});
+const secondCard=document.createElement('div');
+secondCard.className='template-showcase';
+secondCard.innerHTML=
+ '<button type="button" class="template-video-button" aria-label="Preview Altitude video template">'+
+ '<video muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
+ '<span class="template-video-caption"><span>FILM 002 / ALTITUDE</span><span aria-hidden="true">▶</span></span></button>'+
+ '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST / 002</p><h2 class="template-heading">Altitude</h2>'+
+ '<p class="template-description">A private cabin, a slow camera reveal, and an unforgettable gaze.</p>'+
+ '<p class="template-meta">PORTRAIT FILM · 5 SEC</p>'+
+ '<button type="button" class="template-try">Try this scene</button></div>';
+const secondLoop=secondCard.querySelector('video');
+secondLoop.src=secondTemplate.previewVideo;
+const templateArchive=document.createElement('div');
+templateArchive.className='template-archive';
+templateArchive.append(templateCard,secondCard);
+let selectedTemplate=firstTemplate;
 const templateDialog=document.getElementById('template-dialog');
 const templatePlayer=document.getElementById('template-dialog-player');
 const templatePhoto=document.getElementById('template-photo');
 const localPreview=document.getElementById('template-local-photo');
 const stepStatus=document.getElementById('template-step-status');
 let photoUrl=null;
-function openTemplate(){
-  templateLoop.pause();
-  templatePlayer.src=firstTemplate.previewVideo;
+function openTemplate(template){
+  selectedTemplate=template;
+  templateLoop.pause();secondLoop.pause();
+  templatePlayer.src=template.previewVideo;
+  document.getElementById('template-film-number').textContent='SYNTHKISS / FILM '+(template.number||'001');
+  document.getElementById('template-dialog-title').textContent=template.title;
+  document.getElementById('template-film-description').textContent=template.details||
+    'Original five-second AI-character scene. Choose your own photo to try the public preparation flow.';
+  templatePlayer.setAttribute('aria-label',template.title+' video preview');
   templateDialog.showModal();
+  templatePlayer.play().catch(()=>{});
 }
-templateCard.querySelector('#template-card-open').addEventListener('click',openTemplate);
-templateCard.querySelector('#template-try').addEventListener('click',openTemplate);
+templateCard.querySelector('#template-card-open').addEventListener('click',()=>openTemplate(firstTemplate));
+templateCard.querySelector('#template-try').addEventListener('click',()=>openTemplate(firstTemplate));
+secondCard.querySelector('.template-video-button').addEventListener('click',()=>openTemplate(secondTemplate));
+secondCard.querySelector('.template-try').addEventListener('click',()=>openTemplate(secondTemplate));
 document.getElementById('template-dialog-close').addEventListener('click',()=>templateDialog.close());
 templateDialog.addEventListener('click',event=>{if(event.target===templateDialog)templateDialog.close()});
 templateDialog.addEventListener('close',()=>{
@@ -156,7 +191,7 @@ templateDialog.addEventListener('close',()=>{
   if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
   localPreview.hidden=true;localPreview.removeAttribute('src');
   stepStatus.textContent='Public preview: no personal data leaves your browser.';
-  if(!document.hidden)templateLoop.play().catch(()=>{});
+  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});}
 });
 templatePhoto.addEventListener('change',()=>{
   const photo=templatePhoto.files&&templatePhoto.files[0];
@@ -173,11 +208,11 @@ templatePhoto.addEventListener('change',()=>{
 document.getElementById('template-continue').addEventListener('click',()=>{
   if(!photoUrl){stepStatus.textContent='Choose your own photo first.';return;}
   if(!document.getElementById('template-self-confirm').checked){stepStatus.textContent='Confirm that you own the identity and are an adult.';return;}
-  stepStatus.textContent='Photo selection complete. The real generation service is not available yet; nothing has been uploaded or charged.';
+  stepStatus.textContent='Photo selection complete for '+selectedTemplate.title+'. Real face-swap generation is not connected on this public page; nothing has been uploaded or charged.';
 });
 function positionTemplate(onTool){
   document.getElementById('template-tool-view').hidden=!onTool;
-  (onTool?document.getElementById('template-tool-view'):document.getElementById('home-template')).appendChild(templateCard);
+  (onTool?document.getElementById('template-tool-view'):document.getElementById('home-template')).appendChild(templateArchive);
   if(!document.hidden)templateLoop.play().catch(()=>{});
 }
 
@@ -187,7 +222,7 @@ const scrim=document.querySelector('.scrim');
 const links=[...document.querySelectorAll('.nav-link')];
 const mobile=matchMedia('(max-width:680px)');
 function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';document.getElementById('home-view').hidden=!home;document.getElementById('tool-view').hidden=home;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else templateLoop.pause();menu(false);}
+function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';document.getElementById('home-view').hidden=!home;document.getElementById('tool-view').hidden=home;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();}menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
 sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
