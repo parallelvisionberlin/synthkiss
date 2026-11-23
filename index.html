@@ -246,9 +246,27 @@ secondCard.innerHTML=
  '<button type="button" class="template-try">Try this scene</button></div>';
 const secondLoop=secondCard.querySelector('video');
 secondLoop.src=secondTemplate.previewVideo;
+const thirdTemplate=Object.freeze({
+  id:'champagne-overload-003',title:'Champagne Overload',number:'003',durationSeconds:5.038,
+  description:'A champagne cascade on a Mediterranean yacht, filmed in intimate slow motion.',
+  details:'Original five-second vertical yacht film. Champagne spills across a white bandeau as the camera moves closer. Select your own adult photo to try the public preparation flow.',
+  previewVideo:"https://v3b.fal.media/files/b/0ab3ad91/_zXsIHowF5DBMWBpHJj5L_fe108a73-3c70-4caa-8476-1ae264f014b6.mp4"
+});
+const thirdCard=document.createElement('div');
+thirdCard.className='template-showcase';
+thirdCard.innerHTML=
+ '<button type="button" class="template-video-button" aria-label="Preview Champagne Overload video template">'+
+ '<video muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
+ '<span class="template-video-caption"><span>FILM 003 / CHAMPAGNE OVERLOAD</span><span aria-hidden="true">▶</span></span></button>'+
+ '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST / 003</p><h2 class="template-heading">Champagne Overload</h2>'+
+ '<p class="template-description">Champagne in slow motion. A private yacht scene captured up close.</p>'+
+ '<p class="template-meta">VERTICAL 9:16 · 5 SEC</p>'+
+ '<button type="button" class="template-try">Try this scene</button></div>';
+const thirdLoop=thirdCard.querySelector('video');
+thirdLoop.src=thirdTemplate.previewVideo;
 const templateArchive=document.createElement('div');
 templateArchive.className='template-archive';
-templateArchive.append(templateCard,secondCard);
+templateArchive.append(templateCard,secondCard,thirdCard);
 let selectedTemplate=firstTemplate;
 const templateDialog=document.getElementById('template-dialog');
 const templatePlayer=document.getElementById('template-dialog-player');
@@ -258,7 +276,7 @@ const stepStatus=document.getElementById('template-step-status');
 let photoUrl=null;
 function openTemplate(template){
   selectedTemplate=template;
-  templateLoop.pause();secondLoop.pause();
+  templateLoop.pause();secondLoop.pause();thirdLoop.pause();
   templatePlayer.src=template.previewVideo;
   document.getElementById('template-film-number').textContent='SYNTHKISS / FILM '+(template.number||'001');
   document.getElementById('template-dialog-title').textContent=template.title;
@@ -272,6 +290,8 @@ templateCard.querySelector('#template-card-open').addEventListener('click',()=>o
 templateCard.querySelector('#template-try').addEventListener('click',()=>openTemplate(firstTemplate));
 secondCard.querySelector('.template-video-button').addEventListener('click',()=>openTemplate(secondTemplate));
 secondCard.querySelector('.template-try').addEventListener('click',()=>openTemplate(secondTemplate));
+thirdCard.querySelector('.template-video-button').addEventListener('click',()=>openTemplate(thirdTemplate));
+thirdCard.querySelector('.template-try').addEventListener('click',()=>openTemplate(thirdTemplate));
 document.getElementById('template-dialog-close').addEventListener('click',()=>templateDialog.close());
 templateDialog.addEventListener('click',event=>{if(event.target===templateDialog)templateDialog.close()});
 templateDialog.addEventListener('close',()=>{
@@ -280,7 +300,7 @@ templateDialog.addEventListener('close',()=>{
   if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
   localPreview.hidden=true;localPreview.removeAttribute('src');
   stepStatus.textContent='Public preview: no personal data leaves your browser.';
-  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});}
+  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});thirdLoop.play().catch(()=>{});}
 });
 templatePhoto.addEventListener('change',()=>{
   const photo=templatePhoto.files&&templatePhoto.files[0];
@@ -302,7 +322,7 @@ document.getElementById('template-continue').addEventListener('click',()=>{
 function positionTemplate(onTool){
   document.getElementById('template-tool-view').hidden=!onTool;
   (onTool?document.getElementById('template-tool-view'):document.getElementById('home-template')).appendChild(templateArchive);
-  if(!document.hidden)templateLoop.play().catch(()=>{});
+  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});thirdLoop.play().catch(()=>{});}
 }
 
 
@@ -380,7 +400,7 @@ const scrim=document.querySelector('.scrim');
 const links=[...document.querySelectorAll('.nav-link')];
 const mobile=matchMedia('(max-width:680px)');
 function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();}menu(false);}
+function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
 sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
