@@ -194,6 +194,11 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
  .text-image-browser .ti-toolbar input{flex:1 1 100%;width:100%}
  .text-image-browser .ti-card{border-radius:12px}
 }
+
+.text-image-browser .ti-card .ti-use-button{position:absolute;z-index:3;right:9px;bottom:9px;border-radius:999px;background:#fff;color:#171717;font-size:12px;font-weight:700;padding:8px 14px;box-shadow:0 2px 12px #0003;opacity:0;transform:translateY(3px);transition:opacity .16s,transform .16s}
+.text-image-browser .ti-card:hover .ti-use-button,.text-image-browser .ti-card:focus-visible .ti-use-button{opacity:1;transform:none}
+.text-image-browser .ti-card-content{padding-bottom:43px}
+@media(hover:none){.text-image-browser .ti-card .ti-use-button{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -249,9 +254,9 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
     <p class="ti-help">No credits are used here. Scene images are references; the real generation service has not been connected.</p>
   </div>
   <div>
-    <div class="ti-toolbar"><input id="ti-search" type="search" placeholder="Search scene templates" aria-label="Search scene templates"><select id="ti-category" aria-label="Filter templates by category"><option value="All">All scenes</option><option>Night</option><option>Fashion</option><option>Editorial</option><option>Travel</option></select><span id="ti-count" class="ti-help"></span></div>
+    <div class="ti-toolbar"><input id="ti-search" type="search" placeholder="Search scene templates" aria-label="Search scene templates"><select id="ti-category" aria-label="Filter templates by category"><option value="All">All scenes</option><option>Night</option><option>Fashion</option><option>Editorial</option><option>Travel</option><option>Private Moments</option></select><span id="ti-count" class="ti-help"></span></div>
     <div class="ti-gallery" id="ti-gallery" aria-label="Text to Image scene templates"></div>
-    <p class="ti-help">A growing collection of curated SFW scenes.</p>
+    <p class="ti-help">A curated collection of lifestyle and cinematic photo templates.</p>
   </div>
 </div>
 </section>
@@ -479,7 +484,9 @@ document.getElementById('deck-back').addEventListener('click',()=>location.hash=
 /* Curated SFW template catalog, separate from Inspiration. Add future photos to this array. */
 const textImageCatalog=[
  {id:'midnight-heat',title:'Midnight Heat',category:'Night',image:inspirations[0].image,
- prompt:inspirations[0].prompt,mood:'None',ratio:'4:5',reference:inspirations[0].image}
+ prompt:inspirations[0].prompt,mood:'None',ratio:'4:5',reference:inspirations[0].image},
+ {id:'kitchen-crush',title:'Kitchen Crush',category:'Private Moments',image:'https://v3b.fal.media/files/b/0ab3ae22/x9Rsb-DN8j43_TBbnEiRS_parallel-vision-8efb2449-2d18-4e56-8f8c-431d702367b4.png',
+ prompt:'Photorealistic candid lifestyle portrait of an adult blonde woman with tousled shoulder-length hair seated on a cream upholstered stool in a bright minimalist kitchen, wearing a pink-and-white floral puff-sleeve mini dress. One finger resting lightly near her lips, relaxed direct gaze, close intimate framing from a slightly low camera position, soft natural daylight, white kitchen cabinetry, warm realistic skin texture, unretouched editorial influencer photography, believable domestic atmosphere.',mood:'None',ratio:'4:5',reference:'https://v3b.fal.media/files/b/0ab3ae22/x9Rsb-DN8j43_TBbnEiRS_parallel-vision-8efb2449-2d18-4e56-8f8c-431d702367b4.png'}
 ];
 let selectedTextImage=null;
 const tiGallery=document.getElementById('ti-gallery');
@@ -496,7 +503,8 @@ function renderTextImageGallery(){
   const title=document.createElement('strong');title.textContent=item.title;
   const categoryText=document.createElement('small');categoryText.textContent=item.category;
   copy.append(title,categoryText);card.append(copy);
-  card.addEventListener('click',()=>loadTextImageTemplate(item));tiGallery.append(card);
+  const use=document.createElement('span');use.className='ti-use-button';use.textContent='Use';use.setAttribute('aria-hidden','true');card.append(use);
+  card.addEventListener('click',()=>{loadTextImageTemplate(item);openTextImageStudio();});tiGallery.append(card);
  }
  document.getElementById('ti-count').textContent=visible.length+' scene'+(visible.length===1?'':'s');
  if(!visible.length){const empty=document.createElement('div');empty.className='ti-empty';empty.textContent='No matching scenes yet. More curated templates will appear here as images are added.';tiGallery.append(empty);}
@@ -510,7 +518,7 @@ function loadTextImageTemplate(item){
 }
 document.getElementById('ti-search').addEventListener('input',renderTextImageGallery);
 document.getElementById('ti-category').addEventListener('change',renderTextImageGallery);
-document.getElementById('ti-open-studio').addEventListener('click',()=>{
+function openTextImageStudio(){
  document.getElementById('deck-prompt').value=document.getElementById('ti-prompt').value;
  document.getElementById('deck-model').value=document.getElementById('ti-model').value;
  document.getElementById('deck-mood').value=document.getElementById('ti-mood').value;
@@ -521,7 +529,8 @@ document.getElementById('ti-open-studio').addEventListener('click',()=>{
  document.getElementById('deck-scene-status').textContent=selectedTextImage?'Selected text-to-image template: '+selectedTextImage.title:'Custom text-to-image prompt. No reference selected.';
  imageDeckOrigin='text-to-image';
  location.hash='#image';
-});
+}
+document.getElementById('ti-open-studio').addEventListener('click',openTextImageStudio);
 let imageDeckOrigin='inspiration';
 renderTextImageGallery();
 
