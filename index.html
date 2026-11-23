@@ -199,6 +199,17 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .text-image-browser .ti-card:hover .ti-use-button,.text-image-browser .ti-card:focus-visible .ti-use-button{opacity:1;transform:none}
 .text-image-browser .ti-card-content{padding-bottom:43px}
 @media(hover:none){.text-image-browser .ti-card .ti-use-button{opacity:1;transform:none}}
+
+.deck-user-image{margin-top:23px}
+.deck-photo-drop{min-height:190px;border:1.5px dashed #646464;border-radius:16px;background:#171717;display:grid;place-items:center;cursor:pointer;overflow:hidden;text-align:center;padding:16px;transition:border-color .15s,background .15s}
+.deck-photo-drop:focus-visible,.deck-photo-drop.is-dragging{outline:2px solid white;outline-offset:2px;border-color:#fff;background:#232323}
+.deck-photo-drop #deck-photo-instructions{display:grid;gap:10px;color:#eee}
+.deck-photo-drop #deck-photo-instructions span{font-size:12px;color:#aaa}
+.deck-photo-drop img{max-width:100%;max-height:330px;object-fit:contain}
+.deck-photo-drop:has(img:not([hidden])){border-style:solid}
+.deck-photo-drop:has(img:not([hidden])) #deck-photo-instructions{display:none}
+.deck-photo-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;font-size:12px;color:#aaa}
+.deck-photo-footer button{padding:6px 10px;border:1px solid #555;border-radius:8px;background:#222;color:#eee;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -265,7 +276,16 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
   <h1 id="image-deck-title">Image Studio</h1><p class="inspiration-sub">Edit your starting point before creating.</p>
   <div class="deck-layout"><div>
     <label class="inspire-label" for="deck-prompt">Prompt</label><textarea id="deck-prompt" class="deck-prompt" maxlength="500"></textarea>
-    <p class="deck-status" id="deck-scene-status">No inspiration selected.</p><div class="deck-ref-controls"><label>Scene Reference</label><button type="button" id="deck-remove-reference">Remove reference</button></div><img id="deck-reference-image" class="deck-reference-image" hidden alt="Selected scene reference"><div class="deck-preview" style="min-height:130px;margin-top:18px">Generated image will appear here once Synthkiss generation is connected.</div>
+    <p class="deck-status" id="deck-scene-status">No inspiration selected.</p><div class="deck-ref-controls"><label>Scene Reference</label><button type="button" id="deck-remove-reference">Remove reference</button></div><img id="deck-reference-image" class="deck-reference-image" hidden alt="Selected scene reference"><div class="deck-user-image">
+<label class="inspire-label" for="deck-user-upload">Your photo</label>
+<div class="deck-photo-drop" id="deck-photo-drop" tabindex="0" role="button" aria-label="Drop or choose your own photo">
+<input type="file" id="deck-user-upload" accept="image/jpeg,image/png,image/webp" hidden>
+<img id="deck-user-preview" hidden alt="Your photo, previewed locally">
+<div id="deck-photo-instructions"><strong>Drop your photo here</strong><span>or click to choose a JPG, PNG or WebP (max 10 MB)</span></div>
+</div>
+<div class="deck-photo-footer"><span id="deck-photo-status" role="status">Your photo stays on this device until generation is connected.</span><button id="deck-clear-user-photo" type="button" hidden>Remove photo</button></div>
+</div>
+<div class="deck-preview" style="min-height:130px;margin-top:18px">Generated image will appear here once Synthkiss generation is connected.</div>
   </div><div>
     <label class="deck-field">Model<select id="deck-model"><option>Seedream 5.5</option><option>PV Still</option></select></label>
     <label class="deck-field">Mood<select id="deck-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></label>
@@ -477,7 +497,7 @@ function populateImageDeck(){
  if(selectedReference)deckImage.src=selectedReference;else deckImage.removeAttribute('src');
  document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
 }
-document.getElementById('inspire-use').addEventListener('click',()=>{populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
+document.getElementById('inspire-use').addEventListener('click',()=>{clearDeckUserPhoto();populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
 document.getElementById('deck-back').addEventListener('click',()=>location.hash=imageDeckOrigin==='text-to-image'?'#text-to-image':'#inspiration');
 
 
@@ -521,6 +541,7 @@ function loadTextImageTemplate(item){
 document.getElementById('ti-search').addEventListener('input',renderTextImageGallery);
 document.getElementById('ti-category').addEventListener('change',renderTextImageGallery);
 function openTextImageStudio(){
+ clearDeckUserPhoto();
  document.getElementById('deck-prompt').value=document.getElementById('ti-prompt').value;
  document.getElementById('deck-model').value=document.getElementById('ti-model').value;
  document.getElementById('deck-mood').value=document.getElementById('ti-mood').value;
@@ -535,6 +556,36 @@ function openTextImageStudio(){
 document.getElementById('ti-open-studio').addEventListener('click',openTextImageStudio);
 let imageDeckOrigin='inspiration';
 renderTextImageGallery();
+
+
+/* Separate local-only user photo from the selected template scene reference. */
+let deckUserPhotoUrl=null;
+const deckPhotoDrop=document.getElementById('deck-photo-drop');
+const deckUserUpload=document.getElementById('deck-user-upload');
+const deckUserPreview=document.getElementById('deck-user-preview');
+const deckPhotoStatus=document.getElementById('deck-photo-status');
+function clearDeckUserPhoto(){
+ if(deckUserPhotoUrl){URL.revokeObjectURL(deckUserPhotoUrl);deckUserPhotoUrl=null;}
+ deckUserUpload.value='';deckUserPreview.removeAttribute('src');deckUserPreview.hidden=true;
+ document.getElementById('deck-clear-user-photo').hidden=true;
+ deckPhotoStatus.textContent='Your photo stays on this device until generation is connected.';
+}
+function loadDeckUserPhoto(file){
+ if(!file)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){
+  deckPhotoStatus.textContent='Please choose a JPG, PNG or WebP under 10 MB.';return;
+ }
+ clearDeckUserPhoto();deckUserPhotoUrl=URL.createObjectURL(file);deckUserPreview.src=deckUserPhotoUrl;
+ deckUserPreview.hidden=false;document.getElementById('deck-clear-user-photo').hidden=false;
+ deckPhotoStatus.textContent=file.name+' · loaded locally. Nothing has been uploaded.';
+}
+deckPhotoDrop.addEventListener('click',()=>deckUserUpload.click());
+deckPhotoDrop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();deckUserUpload.click();}});
+deckUserUpload.addEventListener('change',()=>loadDeckUserPhoto(deckUserUpload.files?.[0]));
+deckPhotoDrop.addEventListener('dragover',e=>{e.preventDefault();deckPhotoDrop.classList.add('is-dragging');});
+deckPhotoDrop.addEventListener('dragleave',e=>{e.preventDefault();deckPhotoDrop.classList.remove('is-dragging');});
+deckPhotoDrop.addEventListener('drop',e=>{e.preventDefault();deckPhotoDrop.classList.remove('is-dragging');loadDeckUserPhoto(e.dataTransfer?.files?.[0]);});
+document.getElementById('deck-clear-user-photo').addEventListener('click',clearDeckUserPhoto);
 
 const sidebar=document.getElementById('sidebar');
 const toggle=document.querySelector('.menu-toggle');
