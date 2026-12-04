@@ -31,6 +31,9 @@ jobs:
         run: sudo safaridriver --enable
       - run: python tests/ai-influencer-browser.py ${{ matrix.browser }}
 
+      - if: matrix.browser == 'chrome'
+        name: Mobile Chrome with touch emulation
+        run: python tests/ai-influencer-browser.py chrome-mobile
       - if: matrix.browser == 'safari'
         name: Mobile Safari on iPhone simulator
         run: python tests/ai-influencer-ios.py

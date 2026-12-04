@@ -24,10 +24,15 @@ url = f'http://127.0.0.1:{server.server_port}'
 browser = sys.argv[1]
 if browser == 'safari':
     driver = webdriver.Safari()
-elif browser == 'chrome':
+elif browser in ('chrome', 'chrome-mobile'):
     options = webdriver.ChromeOptions()
     options.add_argument('--headless=new')
     options.add_argument('--no-sandbox')
+    if browser == 'chrome-mobile':
+        options.add_experimental_option('mobileEmulation', {
+            'deviceMetrics': {'width': 390, 'height': 844, 'pixelRatio': 3, 'touch': True, 'mobile': True},
+            'clientHints': {'platform': 'Android', 'mobile': True}
+        })
     driver = webdriver.Chrome(options=options)
 else:
     raise ValueError(browser)
@@ -48,7 +53,8 @@ try:
        "Object.assign(document.body.style,{margin:0});"
        "Object.assign(document.querySelector('iframe').style,{height:'820px',border:'0'});")
     first = tail = None
-    for width, columns in [(390, 2), (820, 3), (1280, 4), (1680, 5)]:
+    sizes = [(390, 2)] if browser == 'chrome-mobile' else [(390, 2), (820, 3), (1280, 4), (1680, 5)]
+    for width, columns in sizes:
         frame = driver.find_element('tag name', 'iframe')
         js("arguments[0].style.width=arguments[1]+'px';arguments[0].src=arguments[2]",
            frame, width, url + '/?viewport=' + str(width) + '#ai-influencer')
@@ -87,6 +93,7 @@ try:
         assert js("return document.querySelector('#deck-reference-image').src") == scene
         assert js("return document.querySelector('#deck-prompt').value.startsWith(arguments[0])", prompt)
         assert js("return /body proportions/.test(document.querySelector('#deck-prompt').value)")
+        assert js("return document.querySelector('#deck-user-upload').files[0].name") == 'character.png'
         photo = js("return document.querySelector('#deck-user-preview').src")
         assert photo.startswith('blob:') and js("return document.querySelector('#image-deck-view button[disabled]').textContent.includes('Generate')")
         press('#deck-back')
@@ -96,6 +103,7 @@ try:
         press('#ai-use')
         ready("location.hash==='#image' && !document.querySelector('#image-deck-view').hidden")
         assert js("return document.querySelector('#deck-user-preview').src") == photo
+        assert js("return document.querySelector('#deck-user-upload').files[0].name") == 'character.png'
         press('#deck-remove-reference')
         assert js("return !document.querySelector('#deck-reference-image').hasAttribute('src')")
         assert js("return document.querySelector('#deck-user-preview').src") == photo
@@ -104,12 +112,17 @@ try:
         press('.ai-card')
         press('.ai-close')
         ready("!document.querySelector('#ai-preview').open")
-        assert js("return document.activeElement.matches('.ai-card')")
+        ready("document.activeElement.matches('.ai-card')")
+        if browser == 'chrome-mobile':
+            assert js("return navigator.maxTouchPoints>0")
         if width == 390:
             press('.menu-toggle')
             ready("document.querySelector('.menu-toggle').getAttribute('aria-expanded')==='true'")
             press('.nav-link[href=\"#inspiration\"]')
             ready("!document.querySelector('#inspiration-view').hidden")
+            press('.menu-toggle')
+            press('.nav-link[href="#ai-influencer"]')
+            ready("!document.querySelector('#ai-influencer-view').hidden")
         print(f'{browser} {width}px / {columns} columns passed', flush=True)
         driver.switch_to.default_content()
     # Check every preview and original actually decodes. Match metadata and real deck options.

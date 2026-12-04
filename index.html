@@ -211,6 +211,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .deck-photo-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;font-size:12px;color:#aaa}
 .deck-photo-footer button{padding:6px 10px;border:1px solid #555;border-radius:8px;background:#222;color:#eee;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="ai-influencer.css">
 </head>
 <body>
 <a class="skip" href="#workspace">Skip to workspace</a>
@@ -221,6 +222,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <nav aria-label="Main navigation">
 <a class="nav-link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><span>Home</span></a>
 <a class="nav-link" href="#inspiration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Inspiration</span></a>
+<a class="nav-link" href="#ai-influencer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 19c.5-6 11.5-6 12 0"/></svg><span>AI Influencer</span></a>
 <a class="nav-link" href="#text-to-image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M12 8v9M8 17h8"/></svg><span>Text to Image</span></a>
 <a class="nav-link" href="#image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Image</span></a>
 <a class="nav-link" href="#image-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m10 8 6 4-6 4Z"/></svg><span>Image to Video</span></a>
@@ -252,6 +254,12 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
   </div>
 </section>
 
+<section id="ai-influencer-view" hidden aria-labelledby="ai-title">
+  <header class="ai-heading"><h1 id="ai-title">AI Influencer</h1><p>Create a life. Make it yours.</p></header>
+  <div id="ai-filters" role="group" aria-label="Template categories"></div>
+  <div id="ai-gallery" aria-label="Photographic templates"></div>
+  <p id="ai-status" role="status"></p>
+</section>
 <section class="text-image-browser" id="text-image-browser" hidden aria-labelledby="ti-title">
 <h1 id="ti-title">Text to Image</h1><p class="ti-lead">Explore the image archive. Select a scene to save your starting point.</p>
 <div class="ti-layout">
@@ -297,6 +305,20 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><div id="template-tool-view" hidden></div></section>
 </main>
 
+<dialog id="ai-preview" aria-labelledby="ai-preview-title">
+  <button type="button" class="ai-close" aria-label="Close preview" autofocus>×</button>
+  <div class="ai-preview-layout">
+    <img id="ai-scene" alt="">
+    <div class="ai-preview-details">
+      <small id="ai-category"></small><h2 id="ai-preview-title"></h2>
+      <p id="ai-description"></p>
+      <p id="ai-settings"></p>
+      <label class="ai-character">Add your character<input id="ai-character-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <span id="ai-character-status" role="status"></span>
+      <button id="ai-use" type="button">Use this template</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="template-dialog" class="template-dialog" aria-labelledby="template-dialog-title">
   <div class="template-dialog-inner">
     <video id="template-dialog-player" class="template-dialog-player" playsinline preload="none" controls aria-label="Selected video template preview"></video>
@@ -454,7 +476,13 @@ function paintReference(){
 }
 function selectReference(url){selectedReference=url;paintReference();}
 document.getElementById('inspire-remove-reference').addEventListener('click',()=>selectReference(null));
-document.getElementById('deck-remove-reference').addEventListener('click',()=>{selectedReference=null;document.getElementById('deck-reference-image').hidden=true;document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+'. Reference removed.';paintReference();});
+document.getElementById('deck-remove-reference').addEventListener('click',()=>{
+ const image=document.getElementById('deck-reference-image');
+ image.hidden=true;
+ image.removeAttribute('src');
+ if(imageDeckOrigin==='inspiration')selectReference(null);
+ document.getElementById('deck-scene-status').textContent='Scene reference removed.';
+});
 const inspGrid=document.getElementById('inspiration-grid');
 const inspPrompt=document.getElementById('inspire-prompt');
 function setInspiration(item){
@@ -498,7 +526,7 @@ function populateImageDeck(){
  document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
 }
 document.getElementById('inspire-use').addEventListener('click',()=>{clearDeckUserPhoto();populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
-document.getElementById('deck-back').addEventListener('click',()=>location.hash=imageDeckOrigin==='text-to-image'?'#text-to-image':'#inspiration');
+document.getElementById('deck-back').addEventListener('click',()=>location.hash='#'+imageDeckOrigin);
 
 
 /* Curated image template catalog, separate from Inspiration. Add future photos to this array. */
@@ -579,12 +607,23 @@ function clearDeckUserPhoto(){
  document.getElementById('deck-clear-user-photo').hidden=true;
  deckPhotoStatus.textContent='Your photo stays on this device until generation is connected.';
 }
+function acceptsDeckPhoto(file){
+ return Boolean(file && ['image/jpeg','image/png','image/webp'].includes(file.type) && file.size>0 && file.size<=10*1024*1024);
+}
 function loadDeckUserPhoto(file){
  if(!file)return;
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){
+ if(!acceptsDeckPhoto(file)){
   deckPhotoStatus.textContent='Please choose a JPG, PNG or WebP under 10 MB.';return;
  }
- clearDeckUserPhoto();deckUserPhotoUrl=URL.createObjectURL(file);deckUserPreview.src=deckUserPhotoUrl;
+ // Keep the actual character file available to the deck for both drops and
+ // template handoffs. The scene reference has its own independent control.
+ if(deckUserUpload.files[0]!==file){
+  const transfer=new DataTransfer();
+  transfer.items.add(file);
+  deckUserUpload.files=transfer.files;
+ }
+ if(deckUserPhotoUrl)URL.revokeObjectURL(deckUserPhotoUrl);
+ deckUserPhotoUrl=URL.createObjectURL(file);deckUserPreview.src=deckUserPhotoUrl;
  deckUserPreview.hidden=false;document.getElementById('deck-clear-user-photo').hidden=false;
  deckPhotoStatus.textContent=file.name+' · loaded locally. Nothing has been uploaded.';
 }
@@ -596,13 +635,54 @@ deckPhotoDrop.addEventListener('dragleave',e=>{e.preventDefault();deckPhotoDrop.
 deckPhotoDrop.addEventListener('drop',e=>{e.preventDefault();deckPhotoDrop.classList.remove('is-dragging');loadDeckUserPhoto(e.dataTransfer?.files?.[0]);});
 document.getElementById('deck-clear-user-photo').addEventListener('click',clearDeckUserPhoto);
 
+let influencerModule;
+let influencerController;
+addEventListener('scroll',()=>influencerController?.rememberScroll(),{passive:true});
+function openInfluencer(){
+ if(!influencerModule){
+  influencerModule=import('./ai-influencer.js').then(({createInfluencerGallery})=>{
+   influencerController=createInfluencerGallery({
+    acceptsPhoto:acceptsDeckPhoto,
+    hasPhoto:()=>Boolean(deckUserPhotoUrl),
+    apply(scene,photo){
+     const ref=document.getElementById('deck-reference-image');
+     ref.src=scene.reference;
+     ref.hidden=false;
+     document.getElementById('deck-prompt').value=scene.prompt+' '+scene.identityGuidance;
+     for(const key of ['model','mood','ratio'])document.getElementById('deck-'+key).value=scene[key];
+     document.getElementById('deck-scene-status').textContent=scene.title+' · Scene reference loaded.';
+     if(photo)loadDeckUserPhoto(photo);
+     imageDeckOrigin='ai-influencer';
+     location.hash='#image';
+    }
+   });
+   if(location.hash==='#ai-influencer')influencerController.enter();
+  }).catch(()=>{
+   influencerModule=null;
+   const status=document.getElementById('ai-status');
+   status.textContent='The templates could not load. ';
+   const retry=document.createElement('button');
+   retry.type='button';retry.textContent='Try again';retry.onclick=openInfluencer;
+   status.append(retry);
+  });
+ }else if(influencerController)influencerController.enter();
+}
 const sidebar=document.getElementById('sidebar');
 const toggle=document.querySelector('.menu-toggle');
 const scrim=document.querySelector('.scrim');
 const links=[...document.querySelectorAll('.nav-link')];
 const mobile=matchMedia('(max-width:680px)');
 function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const textImage=active.hash==='#text-to-image';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('text-image-browser').hidden=!textImage;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||textImage||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
+function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const influencer=active.hash==='#ai-influencer';
+document.getElementById('ai-influencer-view').hidden=!influencer;
+document.body.classList.toggle('view-influencer',influencer);
+if(influencer)openInfluencer();else influencerController?.leave();
+const textImage=active.hash==='#text-to-image';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('text-image-browser').hidden=!textImage;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||influencer||textImage||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(image){
+ const backNames={'inspiration':'Inspiration','text-to-image':'Text to Image','ai-influencer':'AI Influencer'};
+ document.getElementById('deck-back').textContent='← Back to '+backNames[imageDeckOrigin];
+ if(imageDeckOrigin==='ai-influencer')window.scrollTo(0,0);
+}
+if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
 sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
@@ -612,3 +692,4 @@ addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
+
