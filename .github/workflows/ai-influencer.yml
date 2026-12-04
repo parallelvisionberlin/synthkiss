@@ -1,0 +1,36 @@
+name: AI Influencer browser checks
+on:
+  pull_request:
+    paths:
+      - 'ai-influencer*'
+      - 'assets/influencer/**'
+      - 'index.html'
+      - 'tests/ai-influencer*.py'
+      - '.github/workflows/ai-influencer.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chrome
+            os: ubuntu-latest
+          - browser: safari
+            os: macos-15
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'selenium>=4.27,<5'
+      - if: matrix.browser == 'safari'
+        run: sudo safaridriver --enable
+      - run: python tests/ai-influencer-browser.py ${{ matrix.browser }}
+
+      - if: matrix.browser == 'safari'
+        name: Mobile Safari on iPhone simulator
+        run: python tests/ai-influencer-ios.py
