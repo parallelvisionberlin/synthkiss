@@ -1,5 +1,7 @@
 # SYNTHKISS
 
+The public entry page is `index.html`. Its seven original photographs live in `assets/cover/`. Start creating opens `studio.html#inspiration`. Existing studio links using a fragment at the root also open the corresponding studio view.
+
 ## 2026-11-23: Published video templates
 - Film 001: **Shoreline**, owner-supplied five-second MP4; kept unchanged.
 - Film 002: **Altitude**, owner-supplied five-second 560×752 H.264 MP4 of a woman in an aircraft cabin, uploaded to a dedicated fal public media URL and added to the live-branch Home and Image to Video gallery.

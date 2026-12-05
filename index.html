@@ -3,693 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#fcfaf8">
-<meta name="description" content="Synthkiss creative workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/kiss.svg" type="image/svg+xml">
-<title>Synthkiss — Home</title>
-<style>
-:root{color-scheme:light;--paper:#fcfaf8;--sidebar:#f8f5f2;--ink:#241f1d;--line:#e8e2dd;--selected:#eee9e4;--rail:220px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:2px solid #716258;outline-offset:5px}
-.skip{position:fixed;top:12px;left:240px;z-index:10;transform:translateY(-200%);padding:12px;background:var(--paper)}
-.skip:focus{transform:none}
-.sidebar{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--sidebar);border-right:1px solid var(--line);z-index:3}
-.brand{display:inline-flex;margin:32px 28px;padding:4px 0}
-.brand img{width:44px;height:30px;display:block}
-nav{margin-top:90px}
-.nav-link{min-height:56px;display:flex;align-items:center;gap:20px;padding:14px 28px;font-size:15px;white-space:nowrap;transition:background .15s}
-.nav-link:hover{background:#f1ede9}
-.nav-link[aria-current="page"]{background:var(--selected);font-weight:600}
-.nav-link svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.workspace{margin-left:var(--rail);min-height:100svh;padding:142px 40px 60px}
-.identity{text-align:center}
-.identity img{display:block;width:72px;height:44px;margin:0 auto 23px}
-h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2vw,62px);font-weight:400;letter-spacing:.025em;line-height:1.1}
-.templates{min-height:48vh;margin-top:70px}
-.tool-view{max-width:1000px;margin:0 auto}
-.tool-view h1{font-size:40px;letter-spacing:0}
-.tool-view p{font-size:14px;color:#796f68;margin-top:18px;line-height:1.6}
-.menu-toggle{display:none;border:0;background:transparent;padding:12px;position:fixed;top:16px;left:16px;z-index:4;border-radius:4px}
-.menu-toggle svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.4}
-.scrim{position:fixed;inset:0;background:#241f1d26;border:0;z-index:2}
-@media(max-width:680px){.sidebar{transform:translateX(-100%);transition:transform .2s ease}.sidebar.is-open{transform:translateX(0)}.workspace{margin-left:0;padding:132px 24px 40px}.menu-toggle{display:block}.sidebar .brand{margin-top:77px}nav{margin-top:36px}.identity img{width:62px;height:38px;margin-bottom:19px}.identity h1{font-size:clamp(32px,8.8vw,48px)}.tool-view h1{font-size:34px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-/* SYNTHKISS / FILM 001 */
-.templates{min-height:0;max-width:820px;margin:58px auto 0}
-.template-eyebrow{font:600 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.21em;color:#96847d}
-.template-showcase{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:35px;align-items:center;margin:18px auto 0}
-.template-video-button{position:relative;padding:0;background:#aec0bd;border:0;width:100%;aspect-ratio:9/16;overflow:hidden;text-align:left;border-radius:5px;box-shadow:0 14px 39px #261d1a27}
-.template-video-button video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.template-video-caption{position:absolute;inset:auto 0 0;padding:35px 17px 18px;display:flex;justify-content:space-between;align-items:center;color:white;background:linear-gradient(transparent,#161311c9);font-size:11px;letter-spacing:.12em}
-.template-heading{font:400 clamp(37px,4.5vw,57px)/1.04 Georgia,'Times New Roman',serif;margin:12px 0}
-.template-description{max-width:320px;font-size:14px;color:#756d67;line-height:1.6}
-.template-try{border:1px solid #3e302c;background:#2b211e;color:white;padding:13px 22px;margin:16px 0;font-size:12px;letter-spacing:.06em}
-.template-try:hover{background:#49352f}
-.template-meta{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#8a7c75}
-#template-tool-view{margin:28px auto 0;max-width:820px}
-#template-tool-view[hidden]{display:none!important}
-#template-tool-view .template-showcase{margin-top:16px}
-.template-dialog{width:min(94vw,860px);max-height:92vh;border:0;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 26px 100px #0008}
-.template-dialog::backdrop{background:#16100fcb}
-.template-dialog-inner{display:grid;grid-template-columns:minmax(185px,330px) 1fr;gap:25px;padding:21px}
-.template-dialog-player{display:block;width:100%;max-height:78vh;aspect-ratio:9/16;object-fit:contain;background:#111}
-.template-dialog-content{padding:7px 13px 10px 0}
-.template-dialog-content h2{font:400 40px Georgia,serif;margin:28px 0 9px}
-.template-dialog-content p{font-size:12px;line-height:1.65;color:#7b6e66}
-.template-dialog-close{display:block;margin-left:auto;padding:4px;border:0;background:none;font-size:28px}
-.template-upload{margin-top:20px;padding:16px;border:1px dashed #b7a9a1;display:block;cursor:pointer;font-size:12px}
-.template-upload input{display:block;width:100%;margin-top:8px;font-size:11px}
-.template-local-photo{display:block;margin:14px 0 0;max-height:105px;max-width:100%;object-fit:contain;border:1px solid var(--line)}
-.template-local-photo[hidden]{display:none}
-.template-consent{display:flex;gap:9px;margin:12px 0;font-size:12px;align-items:flex-start}
-.template-consent input{margin:2px 0 0}
-.template-step-status{color:#756961!important;min-height:1.5em}
-.template-step-button{padding:13px 17px;margin:7px 0;border:0;background:#2b211e;color:#fff;font-size:12px}
-.template-step-button:hover{background:#49352f}
-@media(max-width:680px){.templates{margin:36px auto 0}.template-showcase{grid-template-columns:1fr;gap:19px}.template-video-button{max-width:290px;margin:auto}.template-details{max-width:300px;margin:auto}.template-heading{font-size:39px}.template-dialog-inner{display:block;padding:13px}.template-dialog-player{height:min(42vh,410px);aspect-ratio:auto}.template-dialog-content{padding:10px}.template-dialog-content h2{font-size:33px;margin:6px 0}.template-dialog-close{position:absolute;right:20px;top:20px;border-radius:50%;width:37px;height:37px;color:white;background:#17110dbf}}
-
-.template-archive{display:grid;gap:34px}
-.template-archive .template-showcase{padding-bottom:30px;border-bottom:1px solid var(--line)}
-.template-archive .template-showcase:last-child{border-bottom:0}
-@media(max-width:680px){.template-archive{gap:26px}}
-
-/* Inspiration / dark creative surface, scoped to avoid changing the existing archive */
-.inspiration-view,.image-deck{color:#f4f4f4;background:#090909;border-radius:18px;padding:26px 28px;min-height:calc(100svh - 190px);font-family:Arial,Helvetica,sans-serif}
-.inspiration-view h1,.image-deck h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(32px,3.1vw,46px)}
-.inspiration-sub{color:#bababa;font-size:15px;margin:8px 0 28px}
-.inspiration-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.9fr);gap:24px;align-items:start}
-.inspiration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.inspire-card{aspect-ratio: .63;min-width:0;overflow:hidden;position:relative;display:flex;align-items:flex-end;text-align:left;border:1px solid #292929;border-radius:20px;background:var(--scene-bg,#28222a);padding:17px;color:white;font-weight:800;font-size:clamp(13px,1.3vw,19px);text-shadow:0 2px 12px #000d}
-.inspire-card:before,.scene-preview:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 64% 28%,var(--scene-glow,#b18c7f88),transparent 40%),linear-gradient(165deg,transparent 30%,#000a 100%);pointer-events:none}
-.inspire-card span{position:relative;z-index:1}
-.inspire-card[aria-pressed=true]{outline:3px solid white;outline-offset:2px}
-.inspire-card[aria-pressed=true]:after{content:"✓";position:absolute;right:12px;top:12px;border-radius:50%;background:white;color:#141414;width:28px;height:28px;display:grid;place-items:center;font-size:17px;text-shadow:none}
-.inspire-panel{background:#111;border:1px solid #242424;border-radius:23px;padding:18px;position:sticky;top:20px}
-.inspire-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.inspire-heading strong{font-size:18px}.inspire-tag{font-size:12px;border-radius:30px;background:#303030;padding:7px 11px;color:#ddd}
-.inspire-thumb{width:46px;height:46px;border-radius:10px;background:var(--scene-bg,#333);flex-shrink:0}
-.inspire-prompt{display:block;width:100%;min-height:125px;resize:vertical;border:1px solid #444;border-radius:15px;background:#181818;color:white;padding:14px;font:15px/1.5 Arial,Helvetica,sans-serif}
-.inspire-count{text-align:right;color:#999;font-size:12px;margin:6px 0 18px}
-.inspire-label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
-.scene-preview{position:relative;height:126px;overflow:hidden;background:var(--scene-bg,#353035);border:1px solid #454545;border-radius:14px;margin-bottom:16px}
-.scene-preview span{position:absolute;bottom:10px;left:14px;font-size:12px;color:#fff;z-index:1}
-.inspire-setting{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #333;padding:13px 0;color:#ddd;font-size:14px}
-.inspire-setting select{min-width:140px;width:55%;border-radius:11px;border:1px solid #393939;background:#1b1b1b;color:white;padding:10px;font:inherit}
-.inspire-action{border:0;border-radius:14px;width:100%;padding:16px;background:#f5f5f5;color:#111;font-size:17px;font-weight:700;margin-top:15px}
-.inspire-action:hover{background:#ddd}
-.inspire-note{font-size:12px;color:#a2a2a2;line-height:1.5}
-.image-deck{max-width:1060px;margin:auto}
-.deck-back{background:none;border:1px solid #555;color:white;border-radius:12px;padding:11px 16px;margin-bottom:24px}
-.deck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.65fr);gap:28px}
-.deck-preview{min-height:280px;border:1px solid #333;border-radius:18px;padding:20px;background:linear-gradient(145deg,#1a1a1a,#101010);color:#aaa}
-.deck-prompt{width:100%;min-height:180px;resize:vertical;background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:15px;color:white;font:15px/1.5 Arial,sans-serif}
-.deck-field{display:flex;flex-direction:column;gap:7px;font-size:13px;margin-bottom:16px;color:#bbb}
-.deck-field select{background:#1b1b1b;color:white;border:1px solid #444;border-radius:10px;padding:12px}
-.deck-status{color:#bbb;font-size:13px;line-height:1.6}
-@media(max-width:1100px){.inspiration-layout{grid-template-columns:1fr}.inspire-panel{position:static}}
-@media(max-width:680px){.inspiration-view,.image-deck{padding:18px 14px;border-radius:12px;min-height:0}.inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspire-card{border-radius:14px}.deck-layout{grid-template-columns:1fr}.inspire-panel{padding:14px}.inspire-setting select{min-width:0}}
-
-
-/* Actual hosted Midnight Heat photographs; preserve original Synthkiss layouts elsewhere */
-.inspire-card.has-photo{background-color:#161616;background-size:cover;background-position:center}
-.inspire-card.has-photo:before{background:linear-gradient(180deg,transparent 40%,#000b 100%)}
-.inspire-thumb.has-photo,.scene-preview.has-photo{background-size:cover;background-position:center}
-.scene-preview.has-photo:before{background:linear-gradient(180deg,transparent 55%,#0009)}
-.inspire-reference-options{display:flex;gap:9px;margin:-5px 0 15px}
-.inspire-reference-options button{border:2px solid transparent;padding:0;background:#171717;border-radius:10px;overflow:hidden;flex:1;min-width:0;height:89px;position:relative}
-.inspire-reference-options button[aria-pressed=true]{border-color:#fafafa}
-.inspire-reference-options img{display:block;width:100%;height:100%;object-fit:cover}
-.inspire-reference-options button span{position:absolute;bottom:4px;left:6px;padding:3px 5px;border-radius:5px;background:#0009;color:white;font-size:10px}
-.scene-preview .clear-reference{position:absolute;z-index:2;right:9px;top:9px;background:#171717bb;color:#fff;border:1px solid #9998;border-radius:100%;width:29px;height:29px;font-size:20px}
-.scene-preview.no-reference{background:#191919!important;display:grid;place-items:center;color:#aaa}
-.scene-preview.no-reference:before{display:none}
-.deck-reference-image{max-height:400px;max-width:100%;width:100%;object-fit:contain;border:1px solid #333;border-radius:14px;background:#111}
-.deck-ref-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0}
-.deck-ref-controls button{background:#252525;color:white;border:1px solid #555;border-radius:9px;padding:9px 12px}
-.deck-ref-controls label{font-size:13px;font-weight:700}
-@media(max-width:680px){.inspire-reference-options button{height:72px}.deck-reference-image{max-height:300px}}
-
-/* Text-to-Image template browser: left controls and a responsive cinematic card cascade */
-.text-image-browser{color:#f5f5f5;background:#0b0b0d;border-radius:18px;min-height:calc(100svh - 195px);padding:22px}
-.text-image-browser h1{font:700 clamp(28px,3vw,38px)/1.1 Arial,sans-serif;letter-spacing:-.03em;margin:0}
-.text-image-browser .ti-lead{color:#b0b0b5;margin:9px 0 22px;font-size:14px}
-.ti-layout{display:grid;grid-template-columns:minmax(255px,310px) minmax(0,1fr);gap:23px}
-.ti-editor{border:1px solid #292a2d;border-radius:18px;padding:18px;background:#141518;align-self:start;position:sticky;top:18px}
-.ti-editor label{font-size:13px;display:block;color:#ddd;margin-bottom:9px;font-weight:600}
-.ti-editor textarea{width:100%;min-height:170px;border:1px solid #36363a;border-radius:12px;padding:13px;resize:vertical;background:#202126;color:#fff;font:14px/1.55 Arial,sans-serif}
-.ti-editor select{width:100%;border:1px solid #36363a;background:#202126;color:#f5f5f5;border-radius:10px;padding:11px}
-.ti-field{margin:14px 0}.ti-cta{background:#f1eef0;color:#141214;font-size:14px;border:0;border-radius:12px;width:100%;padding:15px;font-weight:700}
-.ti-cta:disabled{opacity:.42;cursor:not-allowed}.ti-help{font-size:12px;line-height:1.55;color:#aaa}
-.ti-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
-.ti-toolbar input{background:#1b1c20;color:#fff;border:1px solid #36363a;border-radius:10px;padding:10px 12px;min-width:150px;flex:1}
-.ti-toolbar select{background:#1b1c20;color:#fff;border:1px solid #36363a;border-radius:10px;padding:10px 11px}
-.ti-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
-.ti-card{border:1px solid #343436;border-radius:12px;overflow:hidden;min-width:0;position:relative;background:#27272b;padding:0;text-align:left;color:white;aspect-ratio:3/4;display:flex;align-items:flex-end}
-.ti-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
-.ti-card:hover img{transform:scale(1.035)}
-.ti-card::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#090909c9);pointer-events:none}
-.ti-card-content{position:relative;z-index:1;padding:15px 12px;display:flex;flex-direction:column;gap:6px}
-.ti-card-content strong{font-size:13px}.ti-card-content small{color:#ddd;font-size:11px}
-.ti-card[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
-.ti-card[aria-pressed=true]::before{content:"✓";position:absolute;right:10px;top:10px;z-index:2;background:#fff;color:#151515;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-weight:700}
-.ti-empty{border:1px dashed #444;border-radius:14px;min-height:220px;padding:28px;display:grid;place-content:center;text-align:center;color:#aaa;line-height:1.5}
-.ti-selected-preview{height:132px;border-radius:12px;background:#222;border:1px solid #444;overflow:hidden;display:grid;place-items:center;color:#aaa;font-size:12px}
-.ti-selected-preview img{width:100%;height:100%;object-fit:cover}
-@media(max-width:1080px){.ti-layout{grid-template-columns:1fr}.ti-editor{position:static}.ti-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:680px){.text-image-browser{padding:14px}.ti-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ti-card-content{padding:11px}.ti-card-content strong{font-size:12px}}
-
-/* White, gallery-first Text to Image discovery. Image Studio is a separate view. */
-.workspace:has(#text-image-browser:not([hidden])){padding-top:56px;padding-left:36px;padding-right:36px}
-.text-image-browser{background:transparent;color:#211d1b;border-radius:0;min-height:calc(100svh - 116px);padding:0}
-.text-image-browser h1{font:600 clamp(29px,3vw,39px)/1.13 Arial,Helvetica,sans-serif;letter-spacing:-.045em}
-.text-image-browser .ti-lead{color:#857d76;font-size:13px;margin:9px 0 26px}
-.text-image-browser .ti-layout{display:block}
-.text-image-browser .ti-editor{display:none}
-.text-image-browser .ti-toolbar{gap:12px;margin-bottom:22px}
-.text-image-browser .ti-toolbar input{background:#fff;border:1px solid #e7e0d9;color:#241f1d;flex:0 1 340px;min-width:170px;height:40px;border-radius:12px;font-size:13px}
-.text-image-browser .ti-toolbar input::placeholder{color:#98918b}
-.text-image-browser .ti-toolbar select{background:#fff;border:1px solid #e7e0d9;color:#36302d;height:40px;border-radius:12px;font-size:12px}
-.text-image-browser .ti-toolbar .ti-help{color:#8d8681}
-.text-image-browser .ti-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:13px;align-items:start}
-.text-image-browser .ti-card{aspect-ratio:3/4;border:0;border-radius:13px;background:#f0ebe6;box-shadow:none;max-width:none}
-.text-image-browser .ti-card img{object-fit:cover}
-.text-image-browser .ti-card::after{inset:58% 0 0;background:linear-gradient(transparent,#0009)}
-.text-image-browser .ti-card-content{padding:12px;gap:4px}
-.text-image-browser .ti-card-content strong{font-size:12px;letter-spacing:.01em}
-.text-image-browser .ti-card-content small{font-size:10px;color:#e6e1db}
-.text-image-browser .ti-card[aria-pressed=true]{outline:2px solid #25211f;outline-offset:3px}
-.text-image-browser .ti-card[aria-pressed=true]::before{background:#fff}
-.text-image-browser .ti-empty{background:#faf8f6;color:#817971;border-color:#e6e0da;grid-column:1/-1;min-height:165px}
-.text-image-browser .ti-help{color:#8c847d}
-@media(min-width:1500px){.text-image-browser .ti-gallery{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
-@media(max-width:680px){
- .workspace:has(#text-image-browser:not([hidden])){padding:95px 17px 32px}
- .text-image-browser .ti-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .text-image-browser .ti-toolbar input{flex:1 1 100%;width:100%}
- .text-image-browser .ti-card{border-radius:12px}
-}
-
-.text-image-browser .ti-card .ti-use-button{position:absolute;z-index:3;right:9px;bottom:9px;border-radius:999px;background:#fff;color:#171717;font-size:12px;font-weight:700;padding:8px 14px;box-shadow:0 2px 12px #0003;opacity:0;transform:translateY(3px);transition:opacity .16s,transform .16s}
-.text-image-browser .ti-card:hover .ti-use-button,.text-image-browser .ti-card:focus-visible .ti-use-button{opacity:1;transform:none}
-.text-image-browser .ti-card-content{padding-bottom:43px}
-@media(hover:none){.text-image-browser .ti-card .ti-use-button{opacity:1;transform:none}}
-
-.deck-user-image{margin-top:23px}
-.deck-photo-drop{min-height:190px;border:1.5px dashed #646464;border-radius:16px;background:#171717;display:grid;place-items:center;cursor:pointer;overflow:hidden;text-align:center;padding:16px;transition:border-color .15s,background .15s}
-.deck-photo-drop:focus-visible,.deck-photo-drop.is-dragging{outline:2px solid white;outline-offset:2px;border-color:#fff;background:#232323}
-.deck-photo-drop #deck-photo-instructions{display:grid;gap:10px;color:#eee}
-.deck-photo-drop #deck-photo-instructions span{font-size:12px;color:#aaa}
-.deck-photo-drop img{max-width:100%;max-height:330px;object-fit:contain}
-.deck-photo-drop:has(img:not([hidden])){border-style:solid}
-.deck-photo-drop:has(img:not([hidden])) #deck-photo-instructions{display:none}
-.deck-photo-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;font-size:12px;color:#aaa}
-.deck-photo-footer button{padding:6px 10px;border:1px solid #555;border-radius:8px;background:#222;color:#eee;white-space:nowrap}
-</style>
-<link rel="stylesheet" href="ai-influencer.css">
-</head>
-<body>
-<a class="skip" href="#workspace">Skip to workspace</a>
-<button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<button class="scrim" aria-label="Close menu" hidden tabindex="-1"></button>
-<aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
-<a class="brand" href="#home" aria-label="Synthkiss home"><img src="assets/kiss.svg" alt="" width="44" height="30"></a>
-<nav aria-label="Main navigation">
-<a class="nav-link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><span>Home</span></a>
-<a class="nav-link" href="#inspiration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Inspiration</span></a>
-<a class="nav-link" href="#ai-influencer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 19c.5-6 11.5-6 12 0"/></svg><span>AI Influencer</span></a>
-<a class="nav-link" href="#text-to-image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M12 8v9M8 17h8"/></svg><span>Text to Image</span></a>
-<a class="nav-link" href="#image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Image</span></a>
-<a class="nav-link" href="#image-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m10 8 6 4-6 4Z"/></svg><span>Image to Video</span></a>
-<a class="nav-link" href="#video-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="m16 10 6-4v12l-6-4M7 9l5 3-5 3Z"/></svg><span>Video to Video</span></a>
-<a class="nav-link" href="#extend-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="1"/><path d="M7 2v20M17 2v20M3 7h4m10 0h4M3 12h4m10 0h4M3 17h4m10 0h4M10 12h4m-2-2 2 2-2 2"/></svg><span>Extend Video</span></a>
-</nav>
-</aside>
-<main class="workspace" id="workspace" tabindex="-1">
-<section id="home-view" aria-label="Synthkiss home">
-<div class="identity"><img src="assets/kiss.svg" alt="" width="72" height="44"><h1>SYNTHKISS</h1></div>
-<div class="templates" id="templates" aria-label="Template workspace"><p class="template-eyebrow">THE SCENE ARCHIVE / 002 FILMS</p><div id="home-template"></div></div>
-</section>
-
-<section id="inspiration-view" class="inspiration-view" hidden aria-labelledby="inspiration-title">
-  <h1 id="inspiration-title">Inspiration</h1><p class="inspiration-sub">Curated scenes to start your next creation.</p>
-  <div class="inspiration-layout">
-    <div class="inspiration-grid" id="inspiration-grid" aria-label="Select a scene"></div>
-    <div class="inspire-panel">
-      <div class="inspire-heading"><div class="inspire-thumb" id="inspire-thumb"></div><strong id="inspire-title">MIDNIGHT HEAT</strong><span class="inspire-tag">Inspiration</span></div>
-      <label for="inspire-prompt" class="inspire-label">Scene prompt</label><textarea id="inspire-prompt" class="inspire-prompt" maxlength="500"></textarea>
-      <div class="inspire-count"><span id="inspire-count">0</span> / 500</div>
-      <span class="inspire-label">Scene Reference · Choose an angle</span><div class="inspire-reference-options" id="inspire-reference-options" aria-label="Midnight Heat photo angles"></div><div class="scene-preview" id="inspire-scene-preview" role="img" aria-label="Selected scene reference"><button class="clear-reference" type="button" id="inspire-remove-reference" aria-label="Remove scene reference">×</button><span id="inspire-scene-label">MIDNIGHT HEAT</span></div>
-      <div class="inspire-setting"><label for="inspire-model">Model</label><select id="inspire-model"><option value="Seedream 5.5">Seedream 5.5 (planned)</option><option value="PV Still">PV Still (planned)</option></select></div>
-      <div class="inspire-setting"><label for="inspire-mood">Mood</label><select id="inspire-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></div>
-      <div class="inspire-setting"><label for="inspire-ratio">Aspect Ratio</label><select id="inspire-ratio"><option>4:5</option><option>2:3</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
-      <button id="inspire-use" class="inspire-action" type="button">Open in Image Studio</button>
-      <p class="inspire-note">Opens the Image workspace with your prompt and settings. No image is generated or charged here. Midnight Heat uses the supplied real scene photos. Other scenes are previews awaiting their approved artwork.</p>
-    </div>
-  </div>
-</section>
-
-<section id="ai-influencer-view" hidden aria-labelledby="ai-title">
-  <header class="ai-heading"><h1 id="ai-title">AI Influencer</h1><p>Create a life. Make it yours.</p></header>
-  <div id="ai-filters" role="group" aria-label="Template categories"></div>
-  <div id="ai-gallery" aria-label="Photographic templates"></div>
-  <p id="ai-status" role="status"></p>
-</section>
-<section class="text-image-browser" id="text-image-browser" hidden aria-labelledby="ti-title">
-<h1 id="ti-title">Text to Image</h1><p class="ti-lead">Explore the image archive. Select a scene to save your starting point.</p>
-<div class="ti-layout">
-  <div class="ti-editor">
-    <label for="ti-prompt">Prompt</label><textarea id="ti-prompt" maxlength="500" placeholder="Describe the image you want to create..."></textarea>
-    <div class="ti-field"><label for="ti-selected-preview">Selected template</label><div class="ti-selected-preview" id="ti-selected-preview">Choose a scene from the gallery</div></div>
-    <div class="ti-field"><label for="ti-model">Model</label><select id="ti-model"><option>Seedream 5.5</option><option>PV Still</option></select></div>
-    <div class="ti-field"><label for="ti-mood">Mood</label><select id="ti-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></div>
-    <div class="ti-field"><label for="ti-ratio">Aspect ratio</label><select id="ti-ratio"><option>4:5</option><option>3:4</option><option>2:3</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
-    <button class="ti-cta" id="ti-open-studio" type="button">Open in Image Studio</button>
-    <p class="ti-help">No credits are used here. Scene images are references; the real generation service has not been connected.</p>
-  </div>
-  <div>
-    <div class="ti-toolbar"><input id="ti-search" type="search" placeholder="Search scene templates" aria-label="Search scene templates"><select id="ti-category" aria-label="Filter templates by category"><option value="All">All scenes</option><option>Night</option><option>Fashion</option><option>Editorial</option><option>Travel</option><option>Private Moments</option></select><span id="ti-count" class="ti-help"></span></div>
-    <div class="ti-gallery" id="ti-gallery" aria-label="Text to Image scene templates"></div>
-    <p class="ti-help">A curated collection of lifestyle and cinematic photo templates.</p>
-  </div>
-</div>
-</section>
-<section id="image-deck-view" class="image-deck" hidden aria-labelledby="image-deck-title">
-  <button type="button" class="deck-back" id="deck-back">← Back to Inspiration</button>
-  <h1 id="image-deck-title">Image Studio</h1><p class="inspiration-sub">Edit your starting point before creating.</p>
-  <div class="deck-layout"><div>
-    <label class="inspire-label" for="deck-prompt">Prompt</label><textarea id="deck-prompt" class="deck-prompt" maxlength="500"></textarea>
-    <p class="deck-status" id="deck-scene-status">No inspiration selected.</p><div class="deck-ref-controls"><label>Scene Reference</label><button type="button" id="deck-remove-reference">Remove reference</button></div><img id="deck-reference-image" class="deck-reference-image" hidden alt="Selected scene reference"><div class="deck-user-image">
-<label class="inspire-label" for="deck-user-upload">Your photo</label>
-<div class="deck-photo-drop" id="deck-photo-drop" tabindex="0" role="button" aria-label="Drop or choose your own photo">
-<input type="file" id="deck-user-upload" accept="image/jpeg,image/png,image/webp" hidden>
-<img id="deck-user-preview" hidden alt="Your photo, previewed locally">
-<div id="deck-photo-instructions"><strong>Drop your photo here</strong><span>or click to choose a JPG, PNG or WebP (max 10 MB)</span></div>
-</div>
-<div class="deck-photo-footer"><span id="deck-photo-status" role="status">Your photo stays on this device until generation is connected.</span><button id="deck-clear-user-photo" type="button" hidden>Remove photo</button></div>
-</div>
-<div class="deck-preview" style="min-height:130px;margin-top:18px">Generated image will appear here once Synthkiss generation is connected.</div>
-  </div><div>
-    <label class="deck-field">Model<select id="deck-model"><option>Seedream 5.5</option><option>PV Still</option></select></label>
-    <label class="deck-field">Mood<select id="deck-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></label>
-    <label class="deck-field">Aspect Ratio<select id="deck-ratio"><option>4:5</option><option>3:4</option><option>2:3</option><option>9:16</option><option>1:1</option><option>16:9</option></select></label>
-    <button class="inspire-action" disabled type="button" title="Generation backend and billing are not connected">Generate · Coming soon</button>
-    <p class="deck-status" role="status">Generation is not connected. No credits will be charged.</p>
-  </div></div>
-</section>
-<section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><div id="template-tool-view" hidden></div></section>
-</main>
-
-<dialog id="ai-preview" aria-labelledby="ai-preview-title">
-  <button type="button" class="ai-close" aria-label="Close preview" autofocus>×</button>
-  <div class="ai-preview-layout">
-    <img id="ai-scene" alt="">
-    <div class="ai-preview-details">
-      <small id="ai-category"></small><h2 id="ai-preview-title"></h2>
-      <p id="ai-description"></p>
-      <p id="ai-settings"></p>
-      <label class="ai-character">Add your character<input id="ai-character-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <span id="ai-character-status" role="status"></span>
-      <button id="ai-use" type="button">Use this template</button>
-    </div>
-  </div>
-</dialog>
-<dialog id="template-dialog" class="template-dialog" aria-labelledby="template-dialog-title">
-  <div class="template-dialog-inner">
-    <video id="template-dialog-player" class="template-dialog-player" playsinline preload="none" controls aria-label="Selected video template preview"></video>
-    <div class="template-dialog-content">
-      <button class="template-dialog-close" id="template-dialog-close" type="button" aria-label="Close scene">×</button>
-      <span class="template-eyebrow" id="template-film-number">SYNTHKISS / FILM 001</span>
-      <h2 id="template-dialog-title">Shoreline</h2>
-      <p id="template-film-description">Five-second original AI-character scene. Choose a photo of yourself to try the public preparation flow.</p>
-      <label class="template-upload">Select your photo
-        <input id="template-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Select your own face photo">
-      </label>
-      <img id="template-local-photo" class="template-local-photo" hidden alt="Your selected photo, previewed locally">
-      <label class="template-consent"><input type="checkbox" id="template-self-confirm"><span>I confirm the photo shows me and I am at least 18 years old.</span></label>
-      <button id="template-continue" class="template-step-button" type="button">Continue with my photo</button>
-      <p id="template-step-status" class="template-step-status" role="status">Public preview: no personal data leaves your browser.</p>
-      <p>Video generation and identity verification are not connected yet. This is a working preview and photo-selection test, not a face-swapped result.</p>
-    </div>
-  </div>
-</dialog>
 <script>
-
-const firstTemplate = Object.freeze({
-  id: 'shoreline-001', title: 'Shoreline', source: 'AI-generated', durationSeconds: 5.056,
-  previewVideo: "https://v3b.fal.media/files/b/0ab38ac0/TSplaiiVpOrAmIEyno43-_parallel-vision-8e5754bb-e8e2-4c72-8cd7-6557aa79c8dd.mp4"
-});
-const templateCard=document.createElement('div');
-templateCard.className='template-showcase';
-templateCard.innerHTML=
- '<button type="button" class="template-video-button" id="template-card-open" aria-label="Preview Shoreline template">'+
- '<video id="template-card-video" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
- '<span class="template-video-caption"><span>FILM 001 / SHORELINE</span><span aria-hidden="true">▶</span></span></button>'+
- '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST</p><h2 class="template-heading">Shoreline</h2>'+
- '<p class="template-description">A sunlit moment by the sea. Choose the film, then step into the scene.</p>'+
- '<p class="template-meta">VERTICAL 9:16 · 5 SEC</p>'+
- '<button type="button" class="template-try" id="template-try">Try this scene</button></div>';
-const templateLoop=templateCard.querySelector('#template-card-video');
-templateLoop.src=firstTemplate.previewVideo;
-const secondTemplate=Object.freeze({
-  id:'altitude-002',title:'Altitude',number:'002',durationSeconds:5.056,
-  description:'A private cabin, a slow camera reveal, and an unforgettable gaze.',
-  details:'Original five-second cinematic portrait in a private aircraft cabin. Choose your own photo to try the public preparation flow.',
-  previewVideo:"https://v3b.fal.media/files/b/0ab38da6/h3_Rp6DzE6Psh4yPwNTWf_ebb91cc4-c9be-478b-9fe2-a5b685209498%281%29.mp4"
-});
-const secondCard=document.createElement('div');
-secondCard.className='template-showcase';
-secondCard.innerHTML=
- '<button type="button" class="template-video-button" aria-label="Preview Altitude video template">'+
- '<video muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
- '<span class="template-video-caption"><span>FILM 002 / ALTITUDE</span><span aria-hidden="true">▶</span></span></button>'+
- '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST / 002</p><h2 class="template-heading">Altitude</h2>'+
- '<p class="template-description">A private cabin, a slow camera reveal, and an unforgettable gaze.</p>'+
- '<p class="template-meta">PORTRAIT FILM · 5 SEC</p>'+
- '<button type="button" class="template-try">Try this scene</button></div>';
-const secondLoop=secondCard.querySelector('video');
-secondLoop.src=secondTemplate.previewVideo;
-const thirdTemplate=Object.freeze({
-  id:'champagne-overload-003',title:'Champagne Overload',number:'003',durationSeconds:5.038,
-  description:'A champagne cascade on a Mediterranean yacht, filmed in intimate slow motion.',
-  details:'Original five-second vertical yacht film. Champagne spills across a white bandeau as the camera moves closer. Select your own adult photo to try the public preparation flow.',
-  previewVideo:"https://v3b.fal.media/files/b/0ab3ad91/_zXsIHowF5DBMWBpHJj5L_fe108a73-3c70-4caa-8476-1ae264f014b6.mp4"
-});
-const thirdCard=document.createElement('div');
-thirdCard.className='template-showcase';
-thirdCard.innerHTML=
- '<button type="button" class="template-video-button" aria-label="Preview Champagne Overload video template">'+
- '<video muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
- '<span class="template-video-caption"><span>FILM 003 / CHAMPAGNE OVERLOAD</span><span aria-hidden="true">▶</span></span></button>'+
- '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST / 003</p><h2 class="template-heading">Champagne Overload</h2>'+
- '<p class="template-description">Champagne in slow motion. A private yacht scene captured up close.</p>'+
- '<p class="template-meta">VERTICAL 9:16 · 5 SEC</p>'+
- '<button type="button" class="template-try">Try this scene</button></div>';
-const thirdLoop=thirdCard.querySelector('video');
-thirdLoop.src=thirdTemplate.previewVideo;
-const templateArchive=document.createElement('div');
-templateArchive.className='template-archive';
-templateArchive.append(templateCard,secondCard,thirdCard);
-let selectedTemplate=firstTemplate;
-const templateDialog=document.getElementById('template-dialog');
-const templatePlayer=document.getElementById('template-dialog-player');
-const templatePhoto=document.getElementById('template-photo');
-const localPreview=document.getElementById('template-local-photo');
-const stepStatus=document.getElementById('template-step-status');
-let photoUrl=null;
-function openTemplate(template){
-  selectedTemplate=template;
-  templateLoop.pause();secondLoop.pause();thirdLoop.pause();
-  templatePlayer.src=template.previewVideo;
-  document.getElementById('template-film-number').textContent='SYNTHKISS / FILM '+(template.number||'001');
-  document.getElementById('template-dialog-title').textContent=template.title;
-  document.getElementById('template-film-description').textContent=template.details||
-    'Original five-second AI-character scene. Choose your own photo to try the public preparation flow.';
-  templatePlayer.setAttribute('aria-label',template.title+' video preview');
-  templateDialog.showModal();
-  templatePlayer.play().catch(()=>{});
+// Existing studio bookmarks use fragments on the site root.
+function openStudioBookmark() {
+  if (location.hash) location.replace('studio.html' + location.search + location.hash);
 }
-templateCard.querySelector('#template-card-open').addEventListener('click',()=>openTemplate(firstTemplate));
-templateCard.querySelector('#template-try').addEventListener('click',()=>openTemplate(firstTemplate));
-secondCard.querySelector('.template-video-button').addEventListener('click',()=>openTemplate(secondTemplate));
-secondCard.querySelector('.template-try').addEventListener('click',()=>openTemplate(secondTemplate));
-thirdCard.querySelector('.template-video-button').addEventListener('click',()=>openTemplate(thirdTemplate));
-thirdCard.querySelector('.template-try').addEventListener('click',()=>openTemplate(thirdTemplate));
-document.getElementById('template-dialog-close').addEventListener('click',()=>templateDialog.close());
-templateDialog.addEventListener('click',event=>{if(event.target===templateDialog)templateDialog.close()});
-templateDialog.addEventListener('close',()=>{
-  templatePlayer.pause();templatePlayer.removeAttribute('src');templatePlayer.load();
-  templatePhoto.value='';document.getElementById('template-self-confirm').checked=false;
-  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
-  localPreview.hidden=true;localPreview.removeAttribute('src');
-  stepStatus.textContent='Public preview: no personal data leaves your browser.';
-  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});thirdLoop.play().catch(()=>{});}
-});
-templatePhoto.addEventListener('change',()=>{
-  const photo=templatePhoto.files&&templatePhoto.files[0];
-  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
-  localPreview.hidden=true;localPreview.removeAttribute('src');
-  if(!photo){stepStatus.textContent='Choose a photo to continue.';return;}
-  if(!['image/jpeg','image/png','image/webp'].includes(photo.type)||photo.size>10*1024*1024){
-    templatePhoto.value='';stepStatus.textContent='Choose a JPG, PNG or WebP photo under 10 MB.';return;
-  }
-  photoUrl=URL.createObjectURL(photo);
-  localPreview.src=photoUrl;localPreview.hidden=false;
-  stepStatus.textContent='Photo selected locally. Confirm ownership to test the next step.';
-});
-document.getElementById('template-continue').addEventListener('click',()=>{
-  if(!photoUrl){stepStatus.textContent='Choose your own photo first.';return;}
-  if(!document.getElementById('template-self-confirm').checked){stepStatus.textContent='Confirm that you own the identity and are an adult.';return;}
-  stepStatus.textContent='Photo selection complete for '+selectedTemplate.title+'. Real face-swap generation is not connected on this public page; nothing has been uploaded or charged.';
-});
-function positionTemplate(onTool){
-  document.getElementById('template-tool-view').hidden=!onTool;
-  (onTool?document.getElementById('template-tool-view'):document.getElementById('home-template')).appendChild(templateArchive);
-  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});thirdLoop.play().catch(()=>{});}
-}
-
-
-const inspirations=[
-{id:'midnight-heat',title:'MIDNIGHT HEAT',bg:'linear-gradient(150deg,#0f2537,#384751 49%,#9b653a)',glow:'#bda28b88',image:"https://v3b.fal.media/files/b/0ab3ad60/y6G1mcGt8WEvbYDJyDQyQ_hf_20261123_151818_35bee042-f534-41b4-aaa9-e8079834351a.png",references:["https://v3b.fal.media/files/b/0ab3ad60/y6G1mcGt8WEvbYDJyDQyQ_hf_20261123_151818_35bee042-f534-41b4-aaa9-e8079834351a.png","https://v3b.fal.media/files/b/0ab3ad61/5mLyFDnQgt9U_ok10kCp2_hf_20261123_153627_0086eac2-b3dc-4675-be42-bd4e3b048098.png","https://v3b.fal.media/files/b/0ab3ad61/ItP3dNjf3lTRLzTRLSRiJ_parallel-vision-1cc66d5c-6632-4b59-b644-4ba06c546cd8.png"],prompt:'Cinematic blonde model beside a luxury convertible on a moonlit coastal road. Night, deep blue sky, amber interior, editorial photography, realistic.',mood:'None',ratio:'4:5'},
-{id:'superclub',title:'SUPERCLUB',bg:'linear-gradient(145deg,#250d18,#8a293a 60%,#0b0c19)',glow:'#ef476388',prompt:'Intimate after-hours club portrait, red strobes, damp dark hair, black sunglasses, crowded underground dance floor, raw candid 35mm photography.',mood:'Night Flash',ratio:'4:5'},
-{id:'private-jet',title:'PRIVATE JET',bg:'linear-gradient(140deg,#554638,#a88d73,#24211e)',glow:'#e3bc9888',prompt:'Adult fashion model in a luxurious private jet cabin, cream leather seating, warm cinematic natural light, modern editorial composition, realistic analog texture.',mood:'Fashion Editorial',ratio:'4:5'},
-{id:'metro-blonde',title:'METRO BLONDE',bg:'linear-gradient(130deg,#1b2a31,#74636c,#15111c)',glow:'#b99aad88',prompt:'Blonde model wearing black sunglasses and a textured coat in a neon-lit underground station, candid close-up, purple bokeh, atmospheric urban night.',mood:'Fashion Editorial',ratio:'4:5'},
-{id:'after-rave',title:'AFTER RAVE',bg:'linear-gradient(150deg,#32112d,#873a67,#15152a)',glow:'#d262bb88',prompt:'Underground club after-hours crowd, hands raised beneath smoky violet and red lights, imperfect analog flash photography, raw communal energy.',mood:'Night Flash',ratio:'9:16'},
-{id:'desert-drive',title:'DESERT DRIVE',bg:'linear-gradient(140deg,#715444,#b98669,#292733)',glow:'#e9bd9e88',prompt:'Adult fashion model beside a vintage car on a deserted road at golden hour, rocky desert landscape, cinematic wind, realistic editorial film grain.',mood:'Fashion Editorial',ratio:'4:5'}];
-let chosenInspiration=inspirations[0];
-let selectedReference=chosenInspiration.references[0];
-const refOptions=document.getElementById('inspire-reference-options');
-const scenePreview=document.getElementById('inspire-scene-preview');
-function paintReference(){
- const available=Boolean(selectedReference);
- scenePreview.classList.toggle('has-photo',available);
- scenePreview.classList.toggle('no-reference',!available);
- scenePreview.style.backgroundImage=available?'url("'+selectedReference+'")':'';
- document.getElementById('inspire-scene-label').textContent=available?chosenInspiration.title:'No reference selected';
- document.getElementById('inspire-remove-reference').hidden=!available;
- refOptions.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.url===selectedReference)));
-}
-function selectReference(url){selectedReference=url;paintReference();}
-document.getElementById('inspire-remove-reference').addEventListener('click',()=>selectReference(null));
-document.getElementById('deck-remove-reference').addEventListener('click',()=>{
- const image=document.getElementById('deck-reference-image');
- image.hidden=true;
- image.removeAttribute('src');
- if(imageDeckOrigin==='inspiration')selectReference(null);
- document.getElementById('deck-scene-status').textContent='Scene reference removed.';
-});
-const inspGrid=document.getElementById('inspiration-grid');
-const inspPrompt=document.getElementById('inspire-prompt');
-function setInspiration(item){
- chosenInspiration=item;
- inspGrid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===item.id)));
- document.getElementById('inspire-title').textContent=item.title;
-
- selectedReference=item.references?.[0]||item.image||null;
- const thumb=document.getElementById('inspire-thumb');
- thumb.classList.toggle('has-photo',Boolean(item.image));
- thumb.style.backgroundImage=item.image?'url("'+item.image+'")':item.bg;
- refOptions.replaceChildren();
- for(const [index,url] of (item.references||[item.image].filter(Boolean)).entries()){
-  const button=document.createElement('button');button.type='button';button.dataset.url=url;button.setAttribute('aria-label','Choose scene angle '+(index+1));
-  const img=document.createElement('img');img.src=url;img.loading='lazy';img.alt='Midnight Heat angle '+(index+1);
-  const num=document.createElement('span');num.textContent=String(index+1);
-  button.append(img,num);button.addEventListener('click',()=>selectReference(url));refOptions.append(button);
- }
- refOptions.hidden=refOptions.childElementCount===0;
- scenePreview.style.setProperty('--scene-bg',item.bg);paintReference();
- inspPrompt.value=item.prompt;document.getElementById('inspire-count').textContent=item.prompt.length;
- document.getElementById('inspire-mood').value=item.mood;
- document.getElementById('inspire-ratio').value=item.ratio;
-}
-for(const item of inspirations){
- const b=document.createElement('button');b.type='button';b.className='inspire-card';b.dataset.id=item.id;
- b.style.setProperty('--scene-bg',item.bg);b.style.setProperty('--scene-glow',item.glow);
- if(item.image){b.classList.add('has-photo');b.style.backgroundImage='url("'+item.image+'")';}
- const label=document.createElement('span');label.textContent=item.title;b.append(label);
- b.addEventListener('click',()=>setInspiration(item));inspGrid.append(b);
-}
-inspPrompt.addEventListener('input',()=>document.getElementById('inspire-count').textContent=inspPrompt.value.length);
-setInspiration(chosenInspiration);
-function populateImageDeck(){
- document.getElementById('deck-prompt').value=inspPrompt.value;
- document.getElementById('deck-model').value=document.getElementById('inspire-model').value;
- document.getElementById('deck-mood').value=document.getElementById('inspire-mood').value;
- document.getElementById('deck-ratio').value=document.getElementById('inspire-ratio').value;
- const deckImage=document.getElementById('deck-reference-image');deckImage.hidden=!selectedReference;
- if(selectedReference)deckImage.src=selectedReference;else deckImage.removeAttribute('src');
- document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
-}
-document.getElementById('inspire-use').addEventListener('click',()=>{clearDeckUserPhoto();populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
-document.getElementById('deck-back').addEventListener('click',()=>location.hash='#'+imageDeckOrigin);
-
-
-/* Curated image template catalog, separate from Inspiration. Add future photos to this array. */
-const textImageCatalog=[
- {"id":"paris-by-night","title":"Paris by Night","category":"Night","prompt":"Two adults sit shoulder to shoulder in black and burgundy evening dresses, faces turned toward each other, an arm along the seat back. Frame the illuminated Eiffel Tower through the rear windshield and keep the streetlights softly out of focus.","image":"assets/scenes/paris-by-night.webp","reference":"assets/scenes/paris-by-night.webp","mood":"None","ratio":"3:4"},
- {"id":"white-linen","title":"White Linen","category":"Private Moments","prompt":"Overhead adult bedroom photograph, centered on a reclining figure looking into the lens on rumpled white sheets, black fabric gathered in one hand. Soft daylight and natural skin texture, vertical framing.","image":"assets/scenes/white-linen.webp","reference":"assets/scenes/white-linen.webp","mood":"None","ratio":"9:16"},
- {"id":"alma-at-the-shore","title":"Alma at the Shore","category":"Travel","prompt":"A black string bikini tied at the back, knees folded into pale sand, face turned over one shoulder. Frame the entire seated pose against clear shallows and small sparkling waves in natural afternoon light.","image":"assets/scenes/alma-at-the-shore.webp","reference":"assets/scenes/alma-at-the-shore.webp","mood":"None","ratio":"3:4"},
- {"id":"amber-after-hours","title":"Amber After Hours","category":"Private Moments","prompt":"A candid over-the-shoulder portrait on a hotel bed. A loose updo and slim black halter ties silhouette against a bedside lamp. Leave space above the head for the amber wall and deep red curtains. Underexposed, grainy film.","image":"assets/scenes/amber-after-hours.webp","reference":"assets/scenes/amber-after-hours.webp","mood":"None","ratio":"9:16"},
- {"id":"mirror-suite","title":"Mirror Suite","category":"Private Moments","prompt":"Close seated portrait in a black camisole beside rumpled ivory bedding. Lowered gaze, one shoulder toward the lens, an oval mirror reflecting a shaded lamp, burgundy walls and muted tungsten light on grainy film.","image":"assets/scenes/mirror-suite.webp","reference":"assets/scenes/mirror-suite.webp","mood":"None","ratio":"3:4"},
- {"id":"parlor-portrait","title":"Parlor Portrait","category":"Private Moments","prompt":"A centered reclining figure study in a wood-paneled setting with antique furniture, a framed mirror and greenery. The adult subject faces the camera, holding both feet above the head. Soft side light, natural tones and a symmetrical vertical composition.","image":"assets/scenes/parlor-portrait.webp","reference":"assets/scenes/parlor-portrait.webp","mood":"None","ratio":"2:3"},
- {"id":"open-water","title":"Open Water","category":"Travel","prompt":"Front-facing adult swimwear portrait on the white bow of a yacht. Direct gaze, white structured bikini, clear bottle tilted above one shoulder, a single arc of water, hard sunlight and a deep-blue horizon.","image":"assets/scenes/open-water.webp","reference":"assets/scenes/open-water.webp","mood":"None","ratio":"9:16"},
- {"id":"champagne-deck","title":"Champagne Deck","category":"Editorial","prompt":"Vertical analog yacht editorial. An adult model in a white bandeau leans back beneath a tilted dark champagne bottle. Sun catches the falling liquid against the deep-blue sea, with a chrome railing across the foreground.","image":"assets/scenes/champagne-deck.webp","reference":"assets/scenes/champagne-deck.webp","mood":"None","ratio":"9:16"},
- {"id":"quiet-morning","title":"Quiet Morning","category":"Private Moments","prompt":"Overhead figure study of an adult resting face down on striped linen, face turned toward one shoulder, bare back in soft side light. Muted blue bedding, natural grain and quiet morning tones.","image":"assets/scenes/quiet-morning.webp","reference":"assets/scenes/quiet-morning.webp","mood":"None","ratio":"2:3"},
- {id:'midnight-heat',title:'Midnight Heat',category:'Night',image:inspirations[0].image,
- prompt:inspirations[0].prompt,mood:'None',ratio:'4:5',reference:inspirations[0].image},
- {id:'kitchen-crush',title:'Kitchen Crush',category:'Private Moments',image:'https://v3b.fal.media/files/b/0ab3ae22/x9Rsb-DN8j43_TBbnEiRS_parallel-vision-8efb2449-2d18-4e56-8f8c-431d702367b4.png',
- prompt:'Photorealistic candid lifestyle portrait of an adult blonde woman with tousled shoulder-length hair seated on a cream upholstered stool in a bright minimalist kitchen, wearing a pink-and-white floral puff-sleeve mini dress. One finger resting lightly near her lips, relaxed direct gaze, close intimate framing from a slightly low camera position, soft natural daylight, white kitchen cabinetry, warm realistic skin texture, unretouched editorial influencer photography, believable domestic atmosphere.',mood:'None',ratio:'4:5',reference:'https://v3b.fal.media/files/b/0ab3ae22/x9Rsb-DN8j43_TBbnEiRS_parallel-vision-8efb2449-2d18-4e56-8f8c-431d702367b4.png'},
- {id:'morning-closeup',title:'Morning Close-Up',category:'Private Moments',image:'assets/scenes/morning-close-up.webp',
- prompt:'Photorealistic intimate smartphone-style lifestyle portrait of an adult brunette woman with hazel-green eyes and tousled voluminous brown hair, leaning toward the camera on a neatly made white hotel bed. She wears a simple white camisole and mint-green lounge shorts, photographed from a close slightly elevated angle with direct relaxed gaze. Warm beige hotel-room walls, framed artwork, bedside lamp and soft daylight, realistic natural skin detail, candid influencer aesthetic, authentic handheld framing, cinematic yet unretouched.',mood:'None',ratio:'9:16',reference:'assets/scenes/morning-close-up.webp'}
-];
-let selectedTextImage=null;
-const tiGallery=document.getElementById('ti-gallery');
-function renderTextImageGallery(){
- const search=document.getElementById('ti-search').value.trim().toLowerCase();
- const category=document.getElementById('ti-category').value;
- const visible=textImageCatalog.filter(x=>(category==='All'||x.category===category)&&(!search||(x.title+' '+x.category).toLowerCase().includes(search)));
- tiGallery.replaceChildren();
- for(const item of visible){
-  const card=document.createElement('button');card.className='ti-card';card.type='button';card.setAttribute('aria-pressed',String(selectedTextImage?.id===item.id));
-  card.setAttribute('aria-label','Load '+item.title+' template');
-  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.title+' scene';img.loading='lazy';card.append(img);}
-  const copy=document.createElement('span');copy.className='ti-card-content';
-  const title=document.createElement('strong');title.textContent=item.title;
-  const categoryText=document.createElement('small');categoryText.textContent=item.category;
-  copy.append(title,categoryText);card.append(copy);
-  const use=document.createElement('span');use.className='ti-use-button';use.textContent='Use';use.setAttribute('aria-hidden','true');card.append(use);
-  card.addEventListener('click',()=>{loadTextImageTemplate(item);openTextImageStudio();});tiGallery.append(card);
- }
- document.getElementById('ti-count').textContent=visible.length+' scene'+(visible.length===1?'':'s');
- if(!visible.length){const empty=document.createElement('div');empty.className='ti-empty';empty.textContent='No matching scenes yet. More curated templates will appear here as images are added.';tiGallery.append(empty);}
-}
-function loadTextImageTemplate(item){
- selectedTextImage=item;document.getElementById('ti-prompt').value=item.prompt;
- document.getElementById('ti-mood').value=item.mood;document.getElementById('ti-ratio').value=item.ratio;
- const preview=document.getElementById('ti-selected-preview');preview.replaceChildren();
- if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.title+' selected scene';preview.append(img);}else preview.textContent=item.title;
- renderTextImageGallery();
-}
-document.getElementById('ti-search').addEventListener('input',renderTextImageGallery);
-document.getElementById('ti-category').addEventListener('change',renderTextImageGallery);
-function openTextImageStudio(){
- clearDeckUserPhoto();
- document.getElementById('deck-prompt').value=document.getElementById('ti-prompt').value;
- document.getElementById('deck-model').value=document.getElementById('ti-model').value;
- document.getElementById('deck-mood').value=document.getElementById('ti-mood').value;
- document.getElementById('deck-ratio').value=document.getElementById('ti-ratio').value;
- const ref=selectedTextImage?.reference||null;
- const img=document.getElementById('deck-reference-image');img.hidden=!ref;
- if(ref)img.src=ref;else img.removeAttribute('src');
- document.getElementById('deck-scene-status').textContent=selectedTextImage?'Selected text-to-image template: '+selectedTextImage.title:'Custom text-to-image prompt. No reference selected.';
- imageDeckOrigin='text-to-image';
- location.hash='#image';
-}
-document.getElementById('ti-open-studio').addEventListener('click',openTextImageStudio);
-let imageDeckOrigin='inspiration';
-renderTextImageGallery();
-
-
-/* Separate local-only user photo from the selected template scene reference. */
-let deckUserPhotoUrl=null;
-const deckPhotoDrop=document.getElementById('deck-photo-drop');
-const deckUserUpload=document.getElementById('deck-user-upload');
-const deckUserPreview=document.getElementById('deck-user-preview');
-const deckPhotoStatus=document.getElementById('deck-photo-status');
-function clearDeckUserPhoto(){
- if(deckUserPhotoUrl){URL.revokeObjectURL(deckUserPhotoUrl);deckUserPhotoUrl=null;}
- deckUserUpload.value='';deckUserPreview.removeAttribute('src');deckUserPreview.hidden=true;
- document.getElementById('deck-clear-user-photo').hidden=true;
- deckPhotoStatus.textContent='Your photo stays on this device until generation is connected.';
-}
-function acceptsDeckPhoto(file){
- return Boolean(file && ['image/jpeg','image/png','image/webp'].includes(file.type) && file.size>0 && file.size<=10*1024*1024);
-}
-function loadDeckUserPhoto(file){
- if(!file)return;
- if(!acceptsDeckPhoto(file)){
-  deckPhotoStatus.textContent='Please choose a JPG, PNG or WebP under 10 MB.';return;
- }
- // Keep the actual character file available to the deck for both drops and
- // template handoffs. The scene reference has its own independent control.
- if(deckUserUpload.files[0]!==file){
-  const transfer=new DataTransfer();
-  transfer.items.add(file);
-  deckUserUpload.files=transfer.files;
- }
- if(deckUserPhotoUrl)URL.revokeObjectURL(deckUserPhotoUrl);
- deckUserPhotoUrl=URL.createObjectURL(file);deckUserPreview.src=deckUserPhotoUrl;
- deckUserPreview.hidden=false;document.getElementById('deck-clear-user-photo').hidden=false;
- deckPhotoStatus.textContent=file.name+' · loaded locally. Nothing has been uploaded.';
-}
-deckPhotoDrop.addEventListener('click',()=>deckUserUpload.click());
-deckPhotoDrop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();deckUserUpload.click();}});
-deckUserUpload.addEventListener('change',()=>loadDeckUserPhoto(deckUserUpload.files?.[0]));
-deckPhotoDrop.addEventListener('dragover',e=>{e.preventDefault();deckPhotoDrop.classList.add('is-dragging');});
-deckPhotoDrop.addEventListener('dragleave',e=>{e.preventDefault();deckPhotoDrop.classList.remove('is-dragging');});
-deckPhotoDrop.addEventListener('drop',e=>{e.preventDefault();deckPhotoDrop.classList.remove('is-dragging');loadDeckUserPhoto(e.dataTransfer?.files?.[0]);});
-document.getElementById('deck-clear-user-photo').addEventListener('click',clearDeckUserPhoto);
-
-let influencerModule;
-let influencerController;
-addEventListener('scroll',()=>influencerController?.rememberScroll(),{passive:true});
-function openInfluencer(){
- if(!influencerModule){
-  influencerModule=import('./ai-influencer.js').then(({createInfluencerGallery})=>{
-   influencerController=createInfluencerGallery({
-    acceptsPhoto:acceptsDeckPhoto,
-    hasPhoto:()=>Boolean(deckUserPhotoUrl),
-    apply(scene,photo){
-     const ref=document.getElementById('deck-reference-image');
-     ref.src=scene.reference;
-     ref.hidden=false;
-     document.getElementById('deck-prompt').value=scene.prompt+' '+scene.identityGuidance;
-     for(const key of ['model','mood','ratio'])document.getElementById('deck-'+key).value=scene[key];
-     document.getElementById('deck-scene-status').textContent=scene.title+' · Scene reference loaded.';
-     if(photo)loadDeckUserPhoto(photo);
-     imageDeckOrigin='ai-influencer';
-     location.hash='#image';
-    }
-   });
-   if(location.hash==='#ai-influencer')influencerController.enter();
-  }).catch(()=>{
-   influencerModule=null;
-   const status=document.getElementById('ai-status');
-   status.textContent='The templates could not load. ';
-   const retry=document.createElement('button');
-   retry.type='button';retry.textContent='Try again';retry.onclick=openInfluencer;
-   status.append(retry);
-  });
- }else if(influencerController)influencerController.enter();
-}
-const sidebar=document.getElementById('sidebar');
-const toggle=document.querySelector('.menu-toggle');
-const scrim=document.querySelector('.scrim');
-const links=[...document.querySelectorAll('.nav-link')];
-const mobile=matchMedia('(max-width:680px)');
-function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');scrim.hidden=!open;sidebar.inert=mobile.matches&&!open;}
-function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const influencer=active.hash==='#ai-influencer';
-document.getElementById('ai-influencer-view').hidden=!influencer;
-document.body.classList.toggle('view-influencer',influencer);
-if(influencer)openInfluencer();else influencerController?.leave();
-const textImage=active.hash==='#text-to-image';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('text-image-browser').hidden=!textImage;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||influencer||textImage||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(image){
- const backNames={'inspiration':'Inspiration','text-to-image':'Text to Image','ai-influencer':'AI Influencer'};
- document.getElementById('deck-back').textContent='← Back to '+backNames[imageDeckOrigin];
- if(imageDeckOrigin==='ai-influencer')window.scrollTo(0,0);
-}
-if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
-toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
-scrim.addEventListener('click',()=>{menu(false);toggle.focus()});
-sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(false);document.getElementById('workspace').focus({preventScroll:true});}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus();}});
-mobile.addEventListener('change',()=>menu(false));
-addEventListener('hashchange',route);route();
+openStudioBookmark();
+addEventListener('hashchange', openStudioBookmark);
 </script>
-</body>
-</html>
-
+<title>SYNTHKISS | The Scene Archive</title>
+<link rel="preload" as="image" href="assets/cover/silver-study.webp">
+<style>
+:root{color-scheme:light;--paper:#f4efe6;--ink:#221e1b;--rule:#c9c2b8;--edge:clamp(20px,3.35vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Times New Roman",Times,serif}
+header{height:clamp(76px,10svh,110px);padding:0 var(--edge);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{font-size:clamp(32px,3.5vw,68px);letter-spacing:-.043em;font-weight:400;margin:0;line-height:1}
+.enter{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:var(--paper);border-radius:100px;text-decoration:none;padding:.68em 1.65em;font-size:clamp(16px,1.3vw,24px)}
+main{display:grid;grid-template-columns:33% 1fr;min-height:520px;height:calc(100svh - clamp(76px,10svh,110px))}
+aside{padding:clamp(22px,4vh,58px) var(--edge);display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.meta{font:500 12px/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.heading{display:flex;align-items:center;gap:14px}.heading:after{content:"";width:48px;height:1px;background:var(--rule)}
+.copy{align-self:center;padding:30px 0}
+h2{font-weight:400;font-size:clamp(57px,6.65vw,134px);letter-spacing:-.065em;line-height:.91;margin:0}
+h2 span{display:block}
+p{font-size:clamp(18px,1.52vw,28px);font-style:italic;line-height:1.28;margin:26px 0 0;max-width:22ch}
+figure{position:relative;margin:0;overflow:hidden;background:#272727}
+figure img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:var(--focus);opacity:0;transition:opacity .55s ease}
+figure img.active{opacity:1}
+.controls{border-top:1px solid var(--rule);padding-top:10px}
+.navline{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.counter{font:12px/1.5 Arial,sans-serif;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+button{color:inherit;cursor:pointer;font:inherit;background:none;border:0}
+#motion{font-style:italic;padding:10px 0 10px 10px;font-size:16px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.thumb{padding:0 0 5px;border-bottom:2px solid transparent;min-width:0}
+.thumb[aria-current=true]{border-bottom-color:var(--ink)}
+.thumb img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--focus);display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:740px){
+ header{height:64px}.brand{font-size:32px}.enter{min-height:40px;font-size:16px}
+ main{display:flex;flex-direction:column;height:auto;min-height:0}
+ figure{order:-1;height:clamp(270px,52svh,560px)}
+ figure img{object-position:var(--mobile,var(--focus))}
+ aside{display:block;padding:18px var(--edge) 24px}
+ .copy{padding:12px 0 16px}.heading{font-size:11px}
+ h2{font-size:clamp(46px,10.5vw,70px)}h2 span{display:inline}h2 span+span:before{content:" "}
+ p{font-size:17px;margin:9px 0 0;max-width:none}
+ .controls{padding-top:0}.strip{max-width:460px}.thumb img{aspect-ratio:1.45}
+}
+@media(prefers-reduced-motion:reduce){figure img{transition:none}}
+</style></head>
+<body>
+<header><h1 class="brand">SYNTHKISS</h1><a class="enter" href="studio.html#inspiration">Start creating</a></header>
+<main>
+<aside><div class="meta heading">The scene archive</div><div class="copy"><h2><span>Silver</span> <span>Study</span></h2><p>Photo and film templates for your AI influencer.</p></div>
+<div class="controls"><div class="navline"><span class="counter">01 / 07</span><button id="motion" type="button">Pause</button></div><div class="strip" role="group" aria-label="Select a scene"></div></div></aside>
+<figure aria-label="Featured scene">
+<img class="active" src="assets/cover/silver-study.webp" alt="Silver Study" style="--focus:25% 15%;--mobile:18% center">
+<img src="assets/cover/side-glance.webp" alt="Side Glance" style="--focus:50% 12%">
+<img src="assets/cover/night-window.webp" alt="Night Window" style="--focus:50% 10%;--mobile:46% center">
+<img src="assets/cover/chrome-encounter.webp" alt="Chrome Encounter" style="--focus:52% 12%;--mobile:53% center">
+<img src="assets/cover/departure.webp" alt="Departure" style="--focus:50% 24%">
+<img src="assets/cover/hotel-flash.webp" alt="Hotel Flash" style="--focus:50% 10%;--mobile:45% center">
+<img src="assets/cover/midnight-blue.webp" alt="Midnight Blue" style="--focus:50% 24%">
+</figure></main>
+<script>
+const frames = [...document.querySelectorAll('figure img')];
+const strip = document.querySelector('.strip');
+const heading = document.querySelector('h2');
+const motion = document.querySelector('#motion');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let current = 0;
+let playing = !preference.matches;
+let timer;
+const buttons = frames.map((frame, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'thumb';
+  button.setAttribute('aria-label', 'Show ' + frame.alt);
+  const thumb = frame.cloneNode();
+  thumb.className = '';
+  thumb.alt = '';
+  button.append(thumb);
+  button.onclick = () => { playing = false; select(i); schedule(); };
+  strip.append(button);
+  return button;
+});
+function select(index) {
+  current = index;
+  const frame = frames[current];
+  frames.forEach((item, i) => {
+    item.classList.toggle('active', i === current);
+    item.setAttribute('aria-hidden', String(i !== current));
+    buttons[i].setAttribute('aria-current', String(i === current));
+  });
+  heading.replaceChildren(...frame.alt.split(' ').map(word => {
+    const line = document.createElement('span');
+    line.textContent = word;
+    return line;
+  }));
+  document.querySelector('.counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(frames.length).padStart(2, '0');
+}
+function schedule(){
+  clearInterval(timer);
+  motion.textContent = playing ? 'Pause' : 'Play';
+  motion.setAttribute('aria-label', motion.textContent + ' slideshow');
+  if (playing && !document.hidden) timer = setInterval(() => {
+    const next = (current + 1) % frames.length;
+    if (frames[next].naturalWidth) select(next);
+  }, 5500);
+}
+motion.onclick = () => { playing = !playing; schedule(); };
+document.addEventListener('visibilitychange', schedule);
+preference.addEventListener('change', () => { playing = !preference.matches; schedule(); });
+select(0);
+schedule();
+</script></body></html>

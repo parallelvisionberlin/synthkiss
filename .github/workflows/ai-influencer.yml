@@ -5,6 +5,7 @@ on:
       - 'ai-influencer*'
       - 'assets/influencer/**'
       - 'index.html'
+      - 'studio.html'
       - 'tests/ai-influencer*.py'
       - '.github/workflows/ai-influencer.yml'
 permissions:
