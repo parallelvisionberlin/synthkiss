@@ -1,6 +1,14 @@
 # SYNTHKISS
 
-The public entry page is `index.html`. Its seven original photographs live in `assets/cover/`. Start creating opens `studio.html#inspiration`. Existing studio links using a fragment at the root also open the corresponding studio view.
+The public entry page is `index.html`. Its seven original photographs live in `assets/cover/`. Start creating opens `studio.html#home` (approved Runway-style creation Home). Existing studio links using a fragment at the root also open the corresponding studio view.
+
+## 2026-12-08: Approved Runway-style Home
+- The owner approved the minimal light desktop/mobile mockup: compact sidebar branding, centered direction composer, inline attachment and mode controls, and a compact scene archive.
+- Home uses the three existing original films, without replacing their assets or changing the existing preview dialogs. Image-to-Video retains the full film gallery.
+- Image and video directions and selected references are prepared in memory only. Images hand off to Image Studio as scene references rather than identity photographs; video handoffs display the local starting point. Existing generation, uploads and billing remain disabled.
+- The public seven-scene landing design and deep links are unchanged; Start creating now opens Home.
+- The earlier draft #2 predates the separate studio entry and approved design. This focused preview is based on current main, not the obsolete concept.
+- Browser regression tests are included in the existing Chrome workflow. Do not merge until the release checks and owner production approval are complete.
 
 ## 2026-11-23: Published video templates
 - Film 001: **Shoreline**, owner-supplied five-second MP4; kept unchanged.

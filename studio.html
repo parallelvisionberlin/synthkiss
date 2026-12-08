@@ -210,6 +210,86 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .deck-photo-drop:has(img:not([hidden])) #deck-photo-instructions{display:none}
 .deck-photo-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;font-size:12px;color:#aaa}
 .deck-photo-footer button{padding:6px 10px;border:1px solid #555;border-radius:8px;background:#222;color:#eee;white-space:nowrap}
+
+/* Owner-approved Runway Home, 2026-12-08; other studio views retain their existing layouts. */
+.view-home{--rail:210px;background:#fcfbfa;color:#19191b}
+.view-home .workspace{padding:0 40px 42px;min-height:100svh}
+.view-home .sidebar{background:#f7f6f4;border-color:#e7e5e2;display:flex;flex-direction:column;padding:23px 10px 16px}
+.home-brand-word,.home-side-foot{display:none}
+.view-home .brand{display:flex;align-items:center;gap:8px;margin:3px 9px 36px;padding:0;min-height:24px}
+.view-home .brand img{width:31px;height:24px;flex-shrink:0}
+.view-home .home-brand-word{display:inline;font:400 18px/1 Georgia,serif;letter-spacing:-.025em}
+.view-home nav{display:flex;flex-direction:column;gap:3px;margin:0}
+.view-home .nav-link{gap:11px;min-height:39px;padding:0 12px;border-radius:6px;color:#54514f;font-size:13px}
+.view-home .nav-link svg{width:17px;height:17px;stroke-width:1.55}
+.view-home .nav-link[aria-current=page]{background:#eae8e5;color:#1b1919;font-weight:600}
+.view-home .nav-link:hover{background:#eeece9}
+.view-home .home-side-foot{display:block;margin-top:auto;color:#8b8985;font-size:11px;padding:10px 12px}
+#home-view{--home-line:#e7e5e2;--home-wine:#58192b;font:14px/1.45 Arial,Helvetica,sans-serif}
+#home-view button,#home-view textarea,#home-view select{font:inherit;color:inherit}
+#home-view .home-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.home-topbar{height:59px;display:flex;align-items:center;font-size:12px;color:#75716d}
+.home-mobile-brand{display:none}
+.home-create{max-width:708px;margin:88px auto 0}
+.home-intro{text-align:center;margin-bottom:26px}
+#home-title{font:500 39px/1.14 Arial,Helvetica,sans-serif;letter-spacing:-.055em;margin:0 0 9px}
+.home-intro p{font-size:14px;margin:0;color:#827f7b;letter-spacing:-.015em}
+.home-composer{background:#fff;border:1px solid #dfddda;border-radius:16px;padding:15px 15px 11px;box-shadow:0 5px 19px #18161308,0 1px 3px #18161308;transition:border-color .15s,box-shadow .15s}
+.home-composer:focus-within{border-color:#b6b2ae;box-shadow:0 5px 19px #1816130a}
+.home-field{display:flex;gap:12px;align-items:flex-start}
+#home-view .home-direction{display:block;flex:1;min-width:0;width:100%;height:72px;resize:none;border:0;background:transparent;padding:5px 4px;line-height:1.6;font-size:16px;outline:none}
+.home-direction::placeholder{color:#96928e}
+.home-attachment{position:relative;width:65px;height:65px;flex:none;border-radius:7px;overflow:hidden;background:#efedeb;border:1px solid var(--home-line)}
+.home-attachment img{width:100%;height:100%;object-fit:cover}
+.home-filename{font-size:10px;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;height:100%;padding:5px}
+#home-view .home-attachment button{position:absolute;top:3px;right:3px;border:0;background:#19191bdc;color:white;width:22px;height:22px;border-radius:50%;line-height:1}
+.home-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.home-controls{display:flex;align-items:center;gap:6px;min-width:0}
+#home-view .home-control{display:flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 9px;background:transparent;border:0;border-radius:7px;font-size:12px;color:#55514f}
+#home-view .home-control:hover{background:#f3f1ee;color:#1b1919}
+#home-view .home-attach{width:34px;padding:0;border:1px solid #e4e1de}
+.home-select-wrap{position:relative;min-width:0}
+#home-view .home-select-wrap select{appearance:none;padding:0 26px 0 10px;height:34px;max-width:100%;border:0;border-radius:7px;background:transparent;font-size:13px;cursor:pointer}
+#home-view .home-select-wrap select:hover{background:#f3f1ee}
+#home-view .home-select-wrap .home-chevron{position:absolute;right:7px;top:10px;pointer-events:none;width:14px;height:14px}
+#home-view .home-send{display:grid;place-items:center;flex:none;width:35px;height:35px;border:0;border-radius:9px;background:#232224;color:white}
+#home-view .home-send:hover{background:var(--home-wine)}
+#home-view .home-send .home-icon{width:18px;height:18px;stroke-width:1.8}
+.home-shortcut{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px 0 0}
+#home-view .home-shortcut button{border:1px solid #e6e3e0;border-radius:7px;background:transparent;padding:7px 10px;display:flex;align-items:center;gap:7px;font-size:12px;color:#686461;white-space:nowrap}
+#home-view .home-shortcut button:hover,#home-view .home-shortcut button[aria-pressed=true]:focus{border-color:#b9b3af;color:#252223;background:#f1eeeb}
+#home-view .home-shortcut .home-icon{width:15px;height:15px}
+.home-status{font-size:11px;color:#77716d;min-height:16px;text-align:center;margin:10px 0 0;overflow-wrap:anywhere}
+.home-archive{max-width:1260px;margin:60px auto 0;border-top:1px solid var(--home-line);padding-top:23px}
+.home-archive-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.home-archive-head h2{font-size:18px;letter-spacing:-.035em;font-weight:600;margin:0}
+.home-archive-head a{font-size:12px;color:#6b6764}
+.home-archive-head a:hover{text-decoration:underline}
+.home-archive-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px}
+.home-feature{display:flex;align-items:center;gap:25px;min-width:0}
+#home-view .home-poster{position:relative;flex:none;display:block;width:136px;height:242px;overflow:hidden;border:0;border-radius:7px;padding:0;background:#e8e4df}
+.home-poster video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.home-poster-caption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;padding:11px 6px 6px;background:linear-gradient(transparent,#161311ad);color:white;font-size:6px;font-weight:600;letter-spacing:.07em}
+.home-film-title{font-size:24px;font-weight:500;letter-spacing:-.045em;margin:8px 0 6px}
+.home-film-meta{font-size:10px;color:#77716d}
+.home-feature p{font-size:13px;color:#6e6864;max-width:220px;margin:4px 0 15px}
+#home-view .home-film-link{border:0;background:none;padding:0;font-size:12px;display:inline-flex;align-items:center;gap:7px;font-weight:600;text-align:left}
+#home-view .home-film-link:hover{text-decoration:underline}
+#home-view .home-film-link .home-icon{width:13px;height:13px}
+.home-other{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+#home-view .home-film-row{width:100%;padding:16px 3px 17px;border:0;border-bottom:1px solid var(--home-line);background:none;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+#home-view .home-film-row:first-child{padding-top:3px}
+.home-film-row strong{font-size:15px;display:block;font-weight:500;margin:5px 0}
+.home-film-row:hover strong{color:var(--home-wine)}
+.home-video-draft{margin:22px auto 30px;padding:18px;border:1px solid var(--line);border-radius:12px;max-width:820px;background:var(--paper)}
+.home-video-draft h2{font:600 16px/1.3 Arial,sans-serif;margin:0 0 12px}
+.home-video-draft textarea{display:block;width:100%;min-height:100px;border:1px solid var(--line);padding:12px;border-radius:8px;resize:vertical;font:15px/1.5 Arial,sans-serif;color:var(--ink);background:white}
+.home-video-draft img{max-width:120px;max-height:120px;object-fit:contain;display:block;margin-top:12px}
+.home-video-draft p{overflow-wrap:anywhere}
+.home-video-draft .home-draft-back{border:0;background:none;text-decoration:underline;padding:4px 0;font-size:13px}
+@media(max-width:900px){.view-home{--rail:188px}.view-home .workspace{padding:0 27px 30px}.view-home .home-brand-word{font-size:16px}.home-create{margin-top:72px}#home-title{font-size:34px}.home-archive-layout{gap:20px}.home-feature{gap:14px}#home-view .home-poster{height:214px;width:120px}.home-film-title{font-size:21px}}
+@media(max-width:680px){.view-home .workspace{margin:0;padding:0 20px 30px}.view-home .sidebar{width:220px}.view-home .menu-toggle{top:8px;left:20px;width:34px;height:34px;padding:8px}.view-home .sidebar .brand{margin:54px 9px 36px}.home-topbar{height:51px;justify-content:center}.home-top-label{display:none}.home-mobile-brand{display:block;font:17px Georgia,serif;color:#19191b}.home-create{margin-top:66px}.home-intro{margin-bottom:20px}#home-title{font-size:clamp(25px,7.95vw,31px)}.home-intro p{font-size:13px}.home-composer{padding:11px;border-radius:14px}#home-view .home-direction{font-size:16px;height:83px}.home-shortcut{gap:6px;margin-top:13px}#home-view .home-shortcut button{font-size:11px;padding:6px 8px}.home-archive{margin-top:40px;padding-top:18px}.home-archive-layout{display:block}.home-feature{gap:20px}#home-view .home-poster{height:215px;width:121px}.home-other{margin-top:19px}#home-view .home-film-row:first-child{padding-top:11px}}
+
 </style>
 <link rel="stylesheet" href="ai-influencer.css">
 </head>
@@ -218,7 +298,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 <button class="scrim" aria-label="Close menu" hidden tabindex="-1"></button>
 <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
-<a class="brand" href="#home" aria-label="Synthkiss home"><img src="assets/kiss.svg" alt="" width="44" height="30"></a>
+<a class="brand" href="#home" aria-label="Synthkiss home"><img src="assets/kiss.svg" alt="" width="44" height="30"><span class="home-brand-word">SYNTHKISS</span></a>
 <nav aria-label="Main navigation">
 <a class="nav-link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><span>Home</span></a>
 <a class="nav-link" href="#inspiration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Inspiration</span></a>
@@ -229,11 +309,25 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 <a class="nav-link" href="#video-to-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="m16 10 6-4v12l-6-4M7 9l5 3-5 3Z"/></svg><span>Video to Video</span></a>
 <a class="nav-link" href="#extend-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="1"/><path d="M7 2v20M17 2v20M3 7h4m10 0h4M3 12h4m10 0h4M3 17h4m10 0h4M10 12h4m-2-2 2 2-2 2"/></svg><span>Extend Video</span></a>
 </nav>
+<div class="home-side-foot">Synthkiss Studio</div>
 </aside>
 <main class="workspace" id="workspace" tabindex="-1">
 <section id="home-view" aria-label="Synthkiss home">
-<div class="identity"><img src="assets/kiss.svg" alt="" width="72" height="44"><h1>SYNTHKISS</h1></div>
-<div class="templates" id="templates" aria-label="Template workspace"><p class="template-eyebrow">THE SCENE ARCHIVE / 002 FILMS</p><div id="home-template"></div></div>
+<header class="home-topbar"><span class="home-top-label">Home</span><span class="home-mobile-brand">SYNTHKISS</span></header>
+<section class="home-create" aria-labelledby="home-title">
+<div class="home-intro"><h1 id="home-title">What do you want to create?</h1><p>Start with an idea or a reference.</p></div>
+<form class="home-composer" id="home-composer">
+<div class="home-field"><div class="home-attachment" id="home-attachment" hidden><img id="home-file-image" alt="Local reference" hidden><span class="home-filename" id="home-filename" hidden></span><button type="button" id="home-remove" aria-label="Remove reference">×</button></div><textarea class="home-direction" id="home-direction" maxlength="500" aria-label="Describe your idea" placeholder="Describe your idea..."></textarea></div>
+<div class="home-bottom"><div class="home-controls"><button class="home-control home-attach" id="home-attach" type="button" aria-label="Add reference" title="Add reference"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input id="home-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" hidden><div class="home-select-wrap"><select id="home-mode" aria-label="Creation mode"><option value="text-to-image">Create image</option><option value="image">Edit image</option><option value="image-to-video">Create video</option><option value="video-to-video">Edit video</option><option value="extend-video">Extend video</option></select><svg class="home-icon home-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div></div><button class="home-send" aria-label="Continue to studio" title="Continue to studio" type="submit"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+</form>
+<div class="home-shortcut" aria-label="Quick creation modes"><button type="button" data-home-mode="text-to-image"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg>Generate image</button><button type="button" data-home-mode="image-to-video"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4Z"/></svg>Generate video</button><button type="button" data-home-mode="image"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M3 21l4-1 13-13a2 2 0 0 0-3-3L4 17Z"/></svg>Edit image</button><a href="#ai-influencer" class="home-control"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-10 16-10 16 0"/></svg>AI Influencer</a></div>
+<p class="home-status" id="home-status" role="status"> </p>
+</section>
+<section class="home-archive" aria-labelledby="home-archive-title">
+<div class="home-archive-head"><h2 id="home-archive-title">Scene archive</h2><a href="#image-to-video">View all ↗</a></div>
+<div class="home-archive-layout"><article class="home-feature"><button type="button" class="home-poster" id="home-poster" data-home-film="001" aria-label="Preview Shoreline"><span class="home-poster-caption"><span>FILM 001 / SHORELINE</span><span>▶</span></span></button><div><div class="home-film-meta">FILM 001 · 5 SEC</div><h3 class="home-film-title">Shoreline</h3><p>A sunlit moment by the sea.</p><button class="home-film-link" type="button" data-home-film="001"><svg class="home-icon " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>Explore scene</button></div></article>
+<div class="home-other"><button class="home-film-row" type="button" data-home-film="002"><span><span class="home-film-meta">FILM 002 · 5 SEC</span><strong>Altitude</strong></span><span aria-hidden="true">↗</span></button><button class="home-film-row" type="button" data-home-film="003"><span><span class="home-film-meta">FILM 003 · 5 SEC</span><strong>Champagne Overload</strong></span><span aria-hidden="true">↗</span></button></div></div>
+</section>
 </section>
 
 <section id="inspiration-view" class="inspiration-view" hidden aria-labelledby="inspiration-title">
@@ -302,7 +396,7 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
     <p class="deck-status" role="status">Generation is not connected. No credits will be charged.</p>
   </div></div>
 </section>
-<section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><div id="template-tool-view" hidden></div></section>
+<section class="tool-view" id="tool-view" hidden aria-labelledby="tool-title"><h1 id="tool-title"></h1><p id="tool-description">Generation is not available yet.</p><section class="home-video-draft" id="home-video-draft" hidden aria-labelledby="home-draft-title"><h2 id="home-draft-title">Your starting point</h2><label for="home-draft-direction">Direction</label><textarea id="home-draft-direction" maxlength="500" placeholder="Describe your idea..."></textarea><img id="home-draft-image" alt="Local reference" hidden><p id="home-draft-file" hidden></p><p>Preparation only. Generation is not connected; no files are uploaded or credits charged.</p><button type="button" class="home-draft-back" id="home-draft-back">← Back to Home</button></section><div id="template-tool-view" hidden></div></section>
 </main>
 
 <dialog id="ai-preview" aria-labelledby="ai-preview-title">
@@ -348,7 +442,7 @@ const templateCard=document.createElement('div');
 templateCard.className='template-showcase';
 templateCard.innerHTML=
  '<button type="button" class="template-video-button" id="template-card-open" aria-label="Preview Shoreline template">'+
- '<video id="template-card-video" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
+ '<video id="template-card-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>'+
  '<span class="template-video-caption"><span>FILM 001 / SHORELINE</span><span aria-hidden="true">▶</span></span></button>'+
  '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST</p><h2 class="template-heading">Shoreline</h2>'+
  '<p class="template-description">A sunlit moment by the sea. Choose the film, then step into the scene.</p>'+
@@ -366,7 +460,7 @@ const secondCard=document.createElement('div');
 secondCard.className='template-showcase';
 secondCard.innerHTML=
  '<button type="button" class="template-video-button" aria-label="Preview Altitude video template">'+
- '<video muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
+ '<video muted loop playsinline preload="metadata" aria-hidden="true"></video>'+
  '<span class="template-video-caption"><span>FILM 002 / ALTITUDE</span><span aria-hidden="true">▶</span></span></button>'+
  '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST / 002</p><h2 class="template-heading">Altitude</h2>'+
  '<p class="template-description">A private cabin, a slow camera reveal, and an unforgettable gaze.</p>'+
@@ -384,7 +478,7 @@ const thirdCard=document.createElement('div');
 thirdCard.className='template-showcase';
 thirdCard.innerHTML=
  '<button type="button" class="template-video-button" aria-label="Preview Champagne Overload video template">'+
- '<video muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>'+
+ '<video muted loop playsinline preload="metadata" aria-hidden="true"></video>'+
  '<span class="template-video-caption"><span>FILM 003 / CHAMPAGNE OVERLOAD</span><span aria-hidden="true">▶</span></span></button>'+
  '<div class="template-details"><p class="template-eyebrow">ORIGINAL AI CAST / 003</p><h2 class="template-heading">Champagne Overload</h2>'+
  '<p class="template-description">Champagne in slow motion. A private yacht scene captured up close.</p>'+
@@ -428,7 +522,7 @@ templateDialog.addEventListener('close',()=>{
   if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
   localPreview.hidden=true;localPreview.removeAttribute('src');
   stepStatus.textContent='Public preview: no personal data leaves your browser.';
-  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});thirdLoop.play().catch(()=>{});}
+  resumeTemplatePreviews();
 });
 templatePhoto.addEventListener('change',()=>{
   const photo=templatePhoto.files&&templatePhoto.files[0];
@@ -447,11 +541,25 @@ document.getElementById('template-continue').addEventListener('click',()=>{
   if(!document.getElementById('template-self-confirm').checked){stepStatus.textContent='Confirm that you own the identity and are an adult.';return;}
   stepStatus.textContent='Photo selection complete for '+selectedTemplate.title+'. Real face-swap generation is not connected on this public page; nothing has been uploaded or charged.';
 });
-function positionTemplate(onTool){
-  document.getElementById('template-tool-view').hidden=!onTool;
-  (onTool?document.getElementById('template-tool-view'):document.getElementById('home-template')).appendChild(templateArchive);
-  if(!document.hidden){templateLoop.play().catch(()=>{});secondLoop.play().catch(()=>{});thirdLoop.play().catch(()=>{});}
+function resumeTemplatePreviews(){
+  const home=!document.getElementById('home-view').hidden;
+  const onTool=!document.getElementById('template-tool-view').hidden && location.hash==='#image-to-video';
+  const allowed=!document.hidden&&!templateDialog.open&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(const [index,video] of [templateLoop,secondLoop,thirdLoop].entries()){
+    if(allowed&&(onTool||(home&&index===0)))video.play().catch(()=>{});else video.pause();
+  }
 }
+function positionTemplate(onTool){
+  const archive=document.getElementById('template-tool-view');
+  if(templateArchive.parentNode!==archive)archive.appendChild(templateArchive);
+  const target=onTool?templateCard.querySelector('#template-card-open'):document.getElementById('home-poster');
+  if(templateLoop.parentNode!==target)target.prepend(templateLoop);
+  archive.hidden=!onTool;
+  resumeTemplatePreviews();
+}
+document.addEventListener('visibilitychange',resumeTemplatePreviews);
+document.querySelectorAll('[data-home-film]').forEach(button=>button.addEventListener('click',()=>openTemplate({'001':firstTemplate,'002':secondTemplate,'003':thirdTemplate}[button.dataset.homeFilm])));
+
 
 
 const inspirations=[
@@ -476,7 +584,10 @@ function paintReference(){
 }
 function selectReference(url){selectedReference=url;paintReference();}
 document.getElementById('inspire-remove-reference').addEventListener('click',()=>selectReference(null));
+let deckLocalSceneUrl=null,deckLocalSceneFile=null;
+function clearDeckLocalScene(){if(deckLocalSceneUrl)URL.revokeObjectURL(deckLocalSceneUrl);deckLocalSceneUrl=null;deckLocalSceneFile=null;}
 document.getElementById('deck-remove-reference').addEventListener('click',()=>{
+ clearDeckLocalScene();
  const image=document.getElementById('deck-reference-image');
  image.hidden=true;
  image.removeAttribute('src');
@@ -517,6 +628,7 @@ for(const item of inspirations){
 inspPrompt.addEventListener('input',()=>document.getElementById('inspire-count').textContent=inspPrompt.value.length);
 setInspiration(chosenInspiration);
 function populateImageDeck(){
+ clearDeckLocalScene();
  document.getElementById('deck-prompt').value=inspPrompt.value;
  document.getElementById('deck-model').value=document.getElementById('inspire-model').value;
  document.getElementById('deck-mood').value=document.getElementById('inspire-mood').value;
@@ -578,6 +690,7 @@ function loadTextImageTemplate(item){
 document.getElementById('ti-search').addEventListener('input',renderTextImageGallery);
 document.getElementById('ti-category').addEventListener('change',renderTextImageGallery);
 function openTextImageStudio(){
+ clearDeckLocalScene();
  clearDeckUserPhoto();
  document.getElementById('deck-prompt').value=document.getElementById('ti-prompt').value;
  document.getElementById('deck-model').value=document.getElementById('ti-model').value;
@@ -645,6 +758,7 @@ function openInfluencer(){
     acceptsPhoto:acceptsDeckPhoto,
     hasPhoto:()=>Boolean(deckUserPhotoUrl),
     apply(scene,photo){
+     clearDeckLocalScene();
      const ref=document.getElementById('deck-reference-image');
      ref.src=scene.reference;
      ref.hidden=false;
@@ -667,6 +781,84 @@ function openInfluencer(){
   });
  }else if(influencerController)influencerController.enter();
 }
+
+/* Local-only Home preparation. No generation, uploads, billing or identity assignment. */
+const homeMode=document.getElementById('home-mode');
+const homeDirection=document.getElementById('home-direction');
+const homeFile=document.getElementById('home-file');
+const homeAttachment=document.getElementById('home-attachment');
+const homeFileImage=document.getElementById('home-file-image');
+const homeFilename=document.getElementById('home-filename');
+const homeStatus=document.getElementById('home-status');
+const homeDraft=document.getElementById('home-video-draft');
+const homeDraftDirection=document.getElementById('home-draft-direction');
+const homeDraftImage=document.getElementById('home-draft-image');
+const homeDraftFile=document.getElementById('home-draft-file');
+const homePlaceholders={'text-to-image':'Describe your idea...','image':'Describe the changes you want...','image-to-video':'Describe how the scene should move...','video-to-video':'Describe how the video should change...','extend-video':'Describe what happens next...'};
+let homeReferenceFile=null,homeReferenceUrl=null,homeVideoDraft=null;
+function syncHomeMode(){
+ homeDirection.placeholder=homePlaceholders[homeMode.value];
+ homeDirection.setAttribute('aria-label',homeDirection.placeholder);
+ document.querySelectorAll('[data-home-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.homeMode===homeMode.value)));
+}
+homeMode.addEventListener('change',()=>{syncHomeMode();homeStatus.textContent='';});
+document.querySelectorAll('[data-home-mode]').forEach(b=>b.addEventListener('click',()=>{homeMode.value=b.dataset.homeMode;syncHomeMode();homeStatus.textContent='';homeDirection.focus();}));
+document.getElementById('home-attach').addEventListener('click',()=>homeFile.click());
+function clearHomeReference(){
+ if(homeReferenceUrl)URL.revokeObjectURL(homeReferenceUrl);
+ homeReferenceUrl=null;homeReferenceFile=null;
+ homeFileImage.removeAttribute('src');homeFileImage.hidden=true;
+ homeFilename.textContent='';homeFilename.hidden=true;homeAttachment.hidden=true;
+}
+function acceptsHomeVideo(file){return Boolean(file&&['video/mp4','video/webm','video/quicktime'].includes(file.type)&&file.size>0&&file.size<=50*1024*1024);}
+homeFile.addEventListener('change',()=>{
+ const file=homeFile.files[0];if(!file)return;
+ if(!acceptsDeckPhoto(file)&&!acceptsHomeVideo(file)){homeFile.value='';homeStatus.textContent='Choose a JPG, PNG or WebP up to 10 MB, or an MP4, MOV or WebM up to 50 MB.';return;}
+ clearHomeReference();homeReferenceFile=file;homeAttachment.hidden=false;
+ if(acceptsDeckPhoto(file)){homeReferenceUrl=URL.createObjectURL(file);homeFileImage.src=homeReferenceUrl;homeFileImage.hidden=false;}
+ else{homeFilename.textContent=file.name;homeFilename.hidden=false;}
+ homeStatus.textContent='Reference is local. Nothing is uploaded.';
+});
+document.getElementById('home-remove').addEventListener('click',()=>{clearHomeReference();homeFile.value='';homeStatus.textContent='Reference removed.';});
+function clearHomeVideoDraft(){
+ if(homeVideoDraft?.url)URL.revokeObjectURL(homeVideoDraft.url);
+ homeVideoDraft=null;homeDraft.hidden=true;
+ homeDraftImage.hidden=true;homeDraftImage.removeAttribute('src');
+ homeDraftDirection.value='';homeDraftFile.textContent='';homeDraftFile.hidden=true;
+}
+homeDraftDirection.addEventListener('input',()=>{if(homeVideoDraft){homeVideoDraft.direction=homeDraftDirection.value;homeDirection.value=homeDraftDirection.value;}});
+document.getElementById('home-draft-back').addEventListener('click',()=>{location.hash='#home';});
+document.getElementById('home-composer').addEventListener('submit',event=>{
+ event.preventDefault();
+ const mode=homeMode.value,prompt=homeDirection.value.trim(),file=homeReferenceFile;
+ if(!prompt&&!file){homeStatus.textContent='Add an idea or a reference to continue.';homeDirection.focus();return;}
+ const needsVideo=mode==='video-to-video'||mode==='extend-video';
+ if(file&&(needsVideo?!acceptsHomeVideo(file):!acceptsDeckPhoto(file))){homeStatus.textContent=needsVideo?'Choose a video reference for this mode.':'Choose an image reference for this mode.';return;}
+ if((mode==='image'||needsVideo)&&!file){homeStatus.textContent=needsVideo?'Add a video to continue.':'Add an image to edit.';return;}
+ homeStatus.textContent='';
+ if(mode==='text-to-image'||mode==='image'){
+   clearHomeVideoDraft();clearDeckUserPhoto();clearDeckLocalScene();
+   const ref=document.getElementById('deck-reference-image');
+   ref.hidden=!file;
+   if(file){deckLocalSceneFile=file;deckLocalSceneUrl=URL.createObjectURL(file);ref.src=deckLocalSceneUrl;}
+   else ref.removeAttribute('src');
+   document.getElementById('deck-prompt').value=prompt;
+   document.getElementById('deck-model').selectedIndex=0;
+   document.getElementById('deck-mood').selectedIndex=0;
+   document.getElementById('deck-ratio').selectedIndex=0;
+   document.getElementById('deck-scene-status').textContent=(mode==='image'?'Edit image':'Create image')+(file?' · Local reference loaded.':' · Custom direction.');
+   imageDeckOrigin='home';location.hash='#image';
+ }else{
+   clearHomeVideoDraft();
+   homeVideoDraft={mode,direction:prompt,file,url:file&&acceptsDeckPhoto(file)?URL.createObjectURL(file):null};
+   homeDraftDirection.value=prompt;
+   homeDraftFile.hidden=!file;if(file)homeDraftFile.textContent=file.name+' · local reference';
+   if(homeVideoDraft.url){homeDraftImage.src=homeVideoDraft.url;homeDraftImage.hidden=false;}
+   location.hash='#'+mode;
+ }
+});
+syncHomeMode();
+
 const sidebar=document.getElementById('sidebar');
 const toggle=document.querySelector('.menu-toggle');
 const scrim=document.querySelector('.scrim');
@@ -676,11 +868,13 @@ function menu(open){sidebar.classList.toggle('is-open',open);toggle.setAttribute
 function route(){const active=links.find(link=>link.hash===location.hash)||links[0];for(const link of links){if(link===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}const home=active.hash==='#home';const i2v=active.hash==='#image-to-video';const inspiration=active.hash==='#inspiration';const influencer=active.hash==='#ai-influencer';
 document.getElementById('ai-influencer-view').hidden=!influencer;
 document.body.classList.toggle('view-influencer',influencer);
+ document.body.classList.toggle('view-home',home);
+ homeDraft.hidden=!(homeVideoDraft&&active.hash==='#'+homeVideoDraft.mode);
 if(influencer)openInfluencer();else influencerController?.leave();
 const textImage=active.hash==='#text-to-image';const image=active.hash==='#image';document.getElementById('home-view').hidden=!home;document.getElementById('inspiration-view').hidden=!inspiration;document.getElementById('text-image-browser').hidden=!textImage;document.getElementById('image-deck-view').hidden=!image;document.getElementById('tool-view').hidden=home||inspiration||influencer||textImage||image;document.getElementById('tool-title').textContent=active.textContent.trim();document.getElementById('tool-description').hidden=i2v;document.getElementById('template-tool-view').hidden=!i2v;document.title='Synthkiss — '+active.textContent.trim();if(image){
- const backNames={'inspiration':'Inspiration','text-to-image':'Text to Image','ai-influencer':'AI Influencer'};
+ const backNames={'inspiration':'Inspiration','text-to-image':'Text to Image','ai-influencer':'AI Influencer','home':'Home'};
  document.getElementById('deck-back').textContent='← Back to '+backNames[imageDeckOrigin];
- if(imageDeckOrigin==='ai-influencer')window.scrollTo(0,0);
+ if(imageDeckOrigin==='ai-influencer'||imageDeckOrigin==='home')window.scrollTo(0,0);
 }
 if(home||i2v)positionTemplate(i2v);else{templateLoop.pause();secondLoop.pause();thirdLoop.pause();}menu(false);}
 toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
