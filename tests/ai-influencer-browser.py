@@ -52,6 +52,76 @@ try:
     js("document.body.innerHTML='<iframe title=\"Studio\"></iframe>';"
        "Object.assign(document.body.style,{margin:0});"
        "Object.assign(document.querySelector('iframe').style,{height:'820px',border:'0'});")
+    # Home composer: exact approved desktop and mobile geometry, local preparation only.
+    for width in ([390] if browser == 'chrome-mobile' else [390, 1280]):
+        frame = driver.find_element('tag name', 'iframe')
+        js("arguments[0].style.width=arguments[1]+'px';arguments[0].src=arguments[2]",
+           frame, width, url + '/?home-test=' + str(width))
+        driver.switch_to.frame(frame)
+        ready("!!document.querySelector('.enter')")
+        assert js("return document.querySelector('.enter').hash") == '#home'
+        press('.enter')
+        ready("document.body.classList.contains('view-home')")
+        assert js("return document.querySelector('#home-title').textContent") == 'What do you want to create?'
+        assert js("return document.documentElement.scrollWidth <= window.innerWidth")
+        assert js("return document.querySelector('.home-composer').getBoundingClientRect().width <= 710")
+        assert js("return document.querySelector('#home-poster video') === document.querySelector('#template-card-video')")
+        js("""window.homeUnexpectedWrites=0;
+             const originalFetch=window.fetch, originalOpen=XMLHttpRequest.prototype.open;
+             window.fetch=function(url, options){if((options?.method||'GET').toUpperCase()!=='GET')window.homeUnexpectedWrites++;return originalFetch.apply(this,arguments)};
+             XMLHttpRequest.prototype.open=function(method){if(method.toUpperCase()!=='GET')window.homeUnexpectedWrites++;return originalOpen.apply(this,arguments)};
+             """)
+        press('.home-send')
+        assert js("return location.hash") == '#home'
+        assert js("return document.querySelector('#home-status').textContent.includes('Add an idea')")
+        press('[data-home-mode="image"]')
+        assert js("return document.querySelector('#home-mode').value") == 'image'
+        js("""const input=document.querySelector('#home-file'), transfer=new DataTransfer();
+              const canvas=document.createElement('canvas'), bytes=atob(canvas.toDataURL('image/png').split(',')[1]);
+              transfer.items.add(new File([Uint8Array.from(bytes,c=>c.charCodeAt(0))],'local-reference.png',{type:'image/png'}));
+              input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+              document.querySelector('#home-direction').value='Soft studio lighting';""")
+        assert js("return document.querySelector('#home-file-image').src.startsWith('blob:')")
+        press('.home-send')
+        ready("location.hash==='#image' && !document.querySelector('#image-deck-view').hidden")
+        assert js("return document.querySelector('#deck-prompt').value") == 'Soft studio lighting'
+        assert js("return document.querySelector('#deck-reference-image').src.startsWith('blob:')")
+        assert js("return document.querySelector('#deck-user-upload').files.length") == 0
+        assert js("return document.querySelector('#image-deck-view button[disabled]').textContent.includes('Generate')")
+        press('#deck-back')
+        ready("location.hash==='#home' && document.body.classList.contains('view-home')")
+        assert js("return !document.querySelector('#home-attachment').hidden")
+        press('[data-home-mode="image-to-video"]')
+        press('.home-send')
+        ready("location.hash==='#image-to-video' && !document.querySelector('#home-video-draft').hidden")
+        assert js("return document.querySelector('#home-draft-direction').value") == 'Soft studio lighting'
+        assert js("return document.querySelector('#home-draft-file').textContent.includes('local-reference.png')")
+        assert js("return document.querySelectorAll('#template-tool-view .template-showcase').length") == 3
+        assert js("return document.querySelector('#template-card-open video') === document.querySelector('#template-card-video')")
+        press('#home-draft-back')
+        ready("document.body.classList.contains('view-home')")
+        press('#home-remove')
+        assert js("return document.querySelector('#home-attachment').hidden")
+        press('[data-home-mode="text-to-image"]')
+        press('.home-send')
+        ready("location.hash==='#image' && !document.querySelector('#image-deck-view').hidden")
+        assert js("return document.querySelector('#deck-reference-image').hidden")
+        press('#deck-back')
+        ready("document.body.classList.contains('view-home')")
+        for number, title in [('001','Shoreline'),('002','Altitude'),('003','Champagne Overload')]:
+            press('[data-home-film="'+number+'"]')
+            ready("document.querySelector('#template-dialog').open")
+            assert js("return document.querySelector('#template-dialog-title').textContent") == title
+            press('#template-dialog-close')
+            ready("!document.querySelector('#template-dialog').open")
+        assert js("return window.homeUnexpectedWrites") == 0
+        if width == 390:
+            press('.menu-toggle')
+            ready("document.querySelector('.menu-toggle').getAttribute('aria-expanded')==='true'")
+            press('.nav-link[href="#inspiration"]')
+            ready("!document.querySelector('#inspiration-view').hidden")
+        print(f'{browser} {width}px / Home deck, local references, video preparation and three films passed', flush=True)
+        driver.switch_to.default_content()
     first = tail = None
     sizes = [(390, 2)] if browser == 'chrome-mobile' else [(390, 2), (820, 3), (1280, 4), (1680, 5)]
     for width, columns in sizes:
