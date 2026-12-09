@@ -21,8 +21,13 @@ def click(selector):
     driver.find_element('css selector',selector).click()
 try:
     for width, columns in [(1600,6),(1100,4),(390,2)]:
-        driver.set_window_size(width,900)
-        driver.get(f'http://127.0.0.1:{server.server_port}/studio.html#inspiration')
+        driver.set_window_size(1700,1000)
+        driver.get(f'http://127.0.0.1:{server.server_port}/index.html')
+        js("document.body.innerHTML='<iframe title=\"Studio\"></iframe>';document.body.style.margin='0';")
+        frame=driver.find_element('tag name','iframe')
+        js("Object.assign(arguments[0].style,{width:arguments[1]+'px',height:'900px',border:'0'});arguments[0].src=arguments[2]",frame,width,f'http://127.0.0.1:{server.server_port}/studio.html#inspiration')
+        driver.switch_to.frame(frame)
+        assert js("return window.innerWidth")==width
         ready("document.querySelectorAll('#inspiration-grid .inspire-card').length===12")
         assert not js("return document.querySelector('#inspiration-preview').open")
         assert js("return document.documentElement.scrollWidth <= window.innerWidth")
@@ -61,6 +66,7 @@ try:
         js("document.querySelector('#inspiration-search').value='no-match';document.querySelector('#inspiration-search').dispatchEvent(new Event('input'))")
         assert not js("return document.querySelector('#inspiration-empty').hidden")
         print(f'{width}px: gallery, filters, search, dialog, references and handoff passed',flush=True)
+        driver.switch_to.default_content()
 finally:
     driver.quit()
     server.shutdown()
