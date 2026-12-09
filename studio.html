@@ -256,7 +256,7 @@ body:has(#inspiration-view:not([hidden])) .workspace{padding:30px 24px 54px}
 @media(max-width:950px){#inspiration-view .inspiration-grid{columns:3}}
 @media(max-width:680px){
  body:has(#inspiration-view:not([hidden])) .workspace{padding:68px 12px 32px}
- .inspiration-toolbar{top:0;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 12px}
+ .inspiration-toolbar{top:54px;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 12px}
  .inspiration-filters{flex:auto}
  #inspiration-search{width:100%;min-width:0}
  #inspiration-view .inspiration-grid{columns:2;column-gap:10px}
@@ -546,7 +546,6 @@ const inspGrid=document.getElementById('inspiration-grid');
 const inspPrompt=document.getElementById('inspire-prompt');
 function setInspiration(item){
  chosenInspiration=item;
- inspGrid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===item.id)));
  document.getElementById('inspire-title').textContent=item.title;
 
  selectedReference=item.references?.[0]||item.image||null;
@@ -623,7 +622,7 @@ function renderInspiration(){
  inspGrid.replaceChildren();
  for(const item of visible){
   const card=document.createElement('button');card.type='button';card.className='inspire-card';card.dataset.id=item.id;
-  card.setAttribute('aria-label','Open '+item.title+' template');
+  card.setAttribute('aria-label','Open '+item.title+' template');card.setAttribute('aria-haspopup','dialog');card.setAttribute('aria-controls','inspiration-preview');
   const media=document.createElement('span');media.className='inspiration-media';
   const img=document.createElement('img');img.alt=item.title;img.loading='lazy';img.decoding='async';
   const ratio=item.ratio.split(':');img.style.aspectRatio='auto '+ratio.join(' / ');
