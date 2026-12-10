@@ -210,6 +210,61 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 .deck-photo-drop:has(img:not([hidden])) #deck-photo-instructions{display:none}
 .deck-photo-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;font-size:12px;color:#aaa}
 .deck-photo-footer button{padding:6px 10px;border:1px solid #555;border-radius:8px;background:#222;color:#eee;white-space:nowrap}
+
+/* Inspiration: full-width photographic discovery, separate from the Image Studio editor. */
+body:has(#inspiration-view:not([hidden])) .workspace{padding:30px 24px 54px}
+#inspiration-view{color:var(--ink);background:transparent;border-radius:0;padding:0;min-height:0}
+#inspiration-view h1{font-size:clamp(25px,2.1vw,36px);letter-spacing:-.04em}
+#inspiration-view .inspiration-sub{color:#786e68;font-size:13px;margin:6px 0 18px}
+.inspiration-toolbar{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;align-items:center;gap:12px;padding:12px 0 15px}
+.inspiration-filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.inspiration-filters::-webkit-scrollbar{display:none}
+.inspiration-filters button{flex:none;padding:9px 13px;border:1px solid transparent;border-radius:9px;background:transparent;font-size:13px;white-space:nowrap}
+.inspiration-filters button[aria-pressed=true]{background:var(--selected);font-weight:700}
+.inspiration-filters button:hover{background:#f1ede9}
+#inspiration-search{width:min(230px,30%);min-width:110px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--ink);background:#fff;font:inherit;font-size:13px}
+#inspiration-view .inspiration-grid{display:block;columns:6;column-gap:13px}
+#inspiration-view .inspire-card{display:inline-block;width:100%;margin:0 0 17px;padding:0;aspect-ratio:auto;background:none;border:0;border-radius:0;overflow:visible;text-shadow:none;color:var(--ink);font-weight:400;text-align:left;break-inside:avoid}
+#inspiration-view .inspire-card:before,#inspiration-view .inspire-card:after{display:none}
+#inspiration-view .inspire-card[aria-pressed=true]{outline:none}
+.inspiration-media{display:block;position:relative;overflow:hidden;border-radius:13px;background:#eee9e4}
+.inspiration-media img{width:100%;height:auto;display:block}
+.inspiration-media img[hidden]{display:none}
+.inspiration-media .inspiration-unavailable{display:grid;place-items:center;aspect-ratio:4/5;padding:12px;color:#786e68;font-size:12px;text-align:center}
+.inspiration-media .inspiration-angle-count{position:absolute;top:9px;right:9px;z-index:1;background:#171311b9;color:#fff;border-radius:7px;padding:5px 7px;font-size:11px}
+.inspiration-card-copy{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:7px 2px 0;min-width:0}
+.inspiration-card-copy strong{font-size:13px;font-weight:600;line-height:1.35}
+.inspiration-card-copy small{color:#796f68;font-size:11px;white-space:nowrap}
+#inspiration-empty{color:#786e68;font-size:14px;padding:25px 0}
+#inspiration-preview.inspire-panel{position:fixed;inset:0;width:min(94vw,630px);max-height:calc(100dvh - 40px);margin:auto;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 80px #241f1d40}
+#inspiration-preview::backdrop{background:#241f1d80}
+#inspiration-preview .inspire-heading{padding-right:36px}
+#inspiration-preview .inspire-tag{background:var(--selected);color:#695f59}
+#inspiration-preview .inspire-close{position:absolute;top:14px;right:14px;border:0;background:transparent;font-size:27px;line-height:1;width:36px;height:36px;border-radius:50%}
+#inspiration-preview .inspire-prompt,#inspiration-preview .inspire-setting select{background:#fff;border-color:#d8d0ca;color:var(--ink)}
+#inspiration-preview .inspire-setting{border-color:var(--line);color:var(--ink)}
+#inspiration-preview .inspire-reference-options button{background:#eee9e4}
+#inspiration-preview .inspire-reference-options button[aria-pressed=true]{border-color:#695f59}
+#inspiration-preview .scene-preview{height:clamp(155px,30vh,300px);background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#eee9e4;border-color:var(--line)}
+#inspiration-preview .scene-preview:before{display:none}
+#inspiration-preview .scene-preview span{background:#241f1dbb;border-radius:5px;padding:5px 7px}
+#inspiration-preview .scene-preview.no-reference span{position:static;background:none;color:#b8b0aa}
+#inspiration-preview .inspire-action{background:#2b211e;color:white}
+#inspiration-preview .inspire-note,#inspiration-preview .inspire-count{color:#786e68}
+@media(max-width:1550px){#inspiration-view .inspiration-grid{columns:5}}
+@media(max-width:1220px){#inspiration-view .inspiration-grid{columns:4}}
+@media(max-width:950px){#inspiration-view .inspiration-grid{columns:3}}
+@media(max-width:680px){
+ body:has(#inspiration-view:not([hidden])) .workspace{padding:68px 12px 32px}
+ .inspiration-toolbar{top:54px;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0 12px}
+ .inspiration-filters{flex:auto}
+ #inspiration-search{width:100%;min-width:0}
+ #inspiration-view .inspiration-grid{columns:2;column-gap:10px}
+ .inspiration-card-copy{display:block}
+ .inspiration-card-copy small{display:block;margin-top:3px}
+ #inspiration-preview.inspire-panel{width:calc(100vw - 20px);padding:16px;max-height:calc(100dvh - 20px)}
+}
+
 </style>
 <link rel="stylesheet" href="ai-influencer.css">
 </head>
@@ -237,21 +292,25 @@ h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,4.2
 </section>
 
 <section id="inspiration-view" class="inspiration-view" hidden aria-labelledby="inspiration-title">
-  <h1 id="inspiration-title">Inspiration</h1><p class="inspiration-sub">Curated scenes to start your next creation.</p>
-  <div class="inspiration-layout">
-    <div class="inspiration-grid" id="inspiration-grid" aria-label="Select a scene"></div>
-    <div class="inspire-panel">
+  <h1 id="inspiration-title">Inspiration</h1><p class="inspiration-sub">Discover a scene. Make it your own.</p>
+  <div class="inspiration-toolbar">
+    <div class="inspiration-filters" id="inspiration-filters" role="group" aria-label="Filter scene templates"></div>
+    <input type="search" id="inspiration-search" placeholder="Search inspiration" aria-label="Search inspiration">
+  </div>
+  <div class="inspiration-grid" id="inspiration-grid" aria-label="Select a scene"></div>
+  <p id="inspiration-empty" role="status" hidden>No matching scenes.</p>
+  <dialog class="inspire-panel" id="inspiration-preview" aria-labelledby="inspire-title">
+      <button class="inspire-close" type="button" aria-label="Close scene preview">×</button>
       <div class="inspire-heading"><div class="inspire-thumb" id="inspire-thumb"></div><strong id="inspire-title">MIDNIGHT HEAT</strong><span class="inspire-tag">Inspiration</span></div>
       <label for="inspire-prompt" class="inspire-label">Scene prompt</label><textarea id="inspire-prompt" class="inspire-prompt" maxlength="500"></textarea>
       <div class="inspire-count"><span id="inspire-count">0</span> / 500</div>
-      <span class="inspire-label">Scene Reference · Choose an angle</span><div class="inspire-reference-options" id="inspire-reference-options" aria-label="Midnight Heat photo angles"></div><div class="scene-preview" id="inspire-scene-preview" role="img" aria-label="Selected scene reference"><button class="clear-reference" type="button" id="inspire-remove-reference" aria-label="Remove scene reference">×</button><span id="inspire-scene-label">MIDNIGHT HEAT</span></div>
+      <span class="inspire-label">Scene Reference · Choose an angle</span><div class="inspire-reference-options" id="inspire-reference-options" aria-label="Scene photo angles"></div><div class="scene-preview" id="inspire-scene-preview" role="img" aria-label="Selected scene reference"><button class="clear-reference" type="button" id="inspire-remove-reference" aria-label="Remove scene reference">×</button><span id="inspire-scene-label">MIDNIGHT HEAT</span></div>
       <div class="inspire-setting"><label for="inspire-model">Model</label><select id="inspire-model"><option value="Seedream 5.5">Seedream 5.5 (planned)</option><option value="PV Still">PV Still (planned)</option></select></div>
       <div class="inspire-setting"><label for="inspire-mood">Mood</label><select id="inspire-mood"><option>None</option><option>Night Flash</option><option>Fashion Editorial</option><option>Dreamblur</option></select></div>
-      <div class="inspire-setting"><label for="inspire-ratio">Aspect Ratio</label><select id="inspire-ratio"><option>4:5</option><option>2:3</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
+      <div class="inspire-setting"><label for="inspire-ratio">Aspect Ratio</label><select id="inspire-ratio"><option>4:5</option><option>3:4</option><option>2:3</option><option>9:16</option><option>1:1</option><option>16:9</option></select></div>
       <button id="inspire-use" class="inspire-action" type="button">Open in Image Studio</button>
-      <p class="inspire-note">Opens the Image workspace with your prompt and settings. No image is generated or charged here. Midnight Heat uses the supplied real scene photos. Other scenes are previews awaiting their approved artwork.</p>
-    </div>
-  </div>
+      <p class="inspire-note">Opens Image Studio with the selected reference, prompt and settings. Generation is not connected; nothing is uploaded or charged.</p>
+  </dialog>
 </section>
 
 <section id="ai-influencer-view" hidden aria-labelledby="ai-title">
@@ -487,7 +546,6 @@ const inspGrid=document.getElementById('inspiration-grid');
 const inspPrompt=document.getElementById('inspire-prompt');
 function setInspiration(item){
  chosenInspiration=item;
- inspGrid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===item.id)));
  document.getElementById('inspire-title').textContent=item.title;
 
  selectedReference=item.references?.[0]||item.image||null;
@@ -497,7 +555,7 @@ function setInspiration(item){
  refOptions.replaceChildren();
  for(const [index,url] of (item.references||[item.image].filter(Boolean)).entries()){
   const button=document.createElement('button');button.type='button';button.dataset.url=url;button.setAttribute('aria-label','Choose scene angle '+(index+1));
-  const img=document.createElement('img');img.src=url;img.loading='lazy';img.alt='Midnight Heat angle '+(index+1);
+  const img=document.createElement('img');img.src=url;img.loading='lazy';img.alt=item.title+' angle '+(index+1);
   const num=document.createElement('span');num.textContent=String(index+1);
   button.append(img,num);button.addEventListener('click',()=>selectReference(url));refOptions.append(button);
  }
@@ -507,12 +565,14 @@ function setInspiration(item){
  document.getElementById('inspire-mood').value=item.mood;
  document.getElementById('inspire-ratio').value=item.ratio;
 }
-for(const item of inspirations){
- const b=document.createElement('button');b.type='button';b.className='inspire-card';b.dataset.id=item.id;
- b.style.setProperty('--scene-bg',item.bg);b.style.setProperty('--scene-glow',item.glow);
- if(item.image){b.classList.add('has-photo');b.style.backgroundImage='url("'+item.image+'")';}
- const label=document.createElement('span');label.textContent=item.title;b.append(label);
- b.addEventListener('click',()=>setInspiration(item));inspGrid.append(b);
+const inspirationDialog=document.getElementById('inspiration-preview');
+let inspirationScroll=0;
+inspirationDialog.querySelector('.inspire-close').addEventListener('click',()=>inspirationDialog.close());
+inspirationDialog.addEventListener('click',event=>{if(event.target===inspirationDialog)inspirationDialog.close();});
+function openInspiration(item){
+ setInspiration(item);
+ inspirationScroll=window.scrollY;
+ inspirationDialog.showModal();
 }
 inspPrompt.addEventListener('input',()=>document.getElementById('inspire-count').textContent=inspPrompt.value.length);
 setInspiration(chosenInspiration);
@@ -525,7 +585,7 @@ function populateImageDeck(){
  if(selectedReference)deckImage.src=selectedReference;else deckImage.removeAttribute('src');
  document.getElementById('deck-scene-status').textContent='Starting inspiration: '+chosenInspiration.title+(selectedReference?'. Reference photograph loaded.':'. No reference selected.');
 }
-document.getElementById('inspire-use').addEventListener('click',()=>{clearDeckUserPhoto();populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
+document.getElementById('inspire-use').addEventListener('click',()=>{inspirationDialog.close();clearDeckUserPhoto();populateImageDeck();imageDeckOrigin='inspiration';location.hash='#image';});
 document.getElementById('deck-back').addEventListener('click',()=>location.hash='#'+imageDeckOrigin);
 
 
@@ -547,6 +607,53 @@ const textImageCatalog=[
  {id:'morning-closeup',title:'Morning Close-Up',category:'Private Moments',image:'assets/scenes/morning-close-up.webp',
  prompt:'Photorealistic intimate smartphone-style lifestyle portrait of an adult brunette woman with hazel-green eyes and tousled voluminous brown hair, leaning toward the camera on a neatly made white hotel bed. She wears a simple white camisole and mint-green lounge shorts, photographed from a close slightly elevated angle with direct relaxed gaze. Warm beige hotel-room walls, framed artwork, bedside lamp and soft daylight, realistic natural skin detail, candid influencer aesthetic, authentic handheld framing, cinematic yet unretouched.',mood:'None',ratio:'9:16',reference:'assets/scenes/morning-close-up.webp'}
 ];
+/* Use the existing photo-backed catalog; retain Midnight Heat's original multi-angle references.
+   Unillustrated concepts remain in the original data until approved photographs are supplied. */
+const inspirationCatalog=[
+ {...inspirations[0],title:'Midnight Heat',category:'Night'},
+ ...textImageCatalog.filter(item=>item.image&&item.id!==inspirations[0].id).map(item=>({...item,references:[item.reference||item.image],bg:'#eee9e4'}))
+];
+const inspirationFilters=document.getElementById('inspiration-filters');
+const inspirationSearch=document.getElementById('inspiration-search');
+let inspirationCategory='All';
+function renderInspiration(){
+ const query=inspirationSearch.value.trim().toLowerCase();
+ const visible=inspirationCatalog.filter(item=>(inspirationCategory==='All'||item.category===inspirationCategory)&&(!query||(item.title+' '+item.category).toLowerCase().includes(query)));
+ inspGrid.replaceChildren();
+ for(const item of visible){
+  const card=document.createElement('button');card.type='button';card.className='inspire-card';card.dataset.id=item.id;
+  card.setAttribute('aria-label','Open '+item.title+' template');card.setAttribute('aria-haspopup','dialog');card.setAttribute('aria-controls','inspiration-preview');
+  const media=document.createElement('span');media.className='inspiration-media';
+  const img=document.createElement('img');img.alt=item.title;img.loading='lazy';img.decoding='async';
+  const ratio=item.ratio.split(':');img.style.aspectRatio='auto '+ratio.join(' / ');
+  img.addEventListener('error',()=>{
+   img.hidden=true;
+   const unavailable=document.createElement('span');unavailable.className='inspiration-unavailable';unavailable.textContent='Preview unavailable';media.append(unavailable);
+  },{once:true});
+  img.src=item.image;media.append(img);
+  if(item.references?.length>1){
+   const count=document.createElement('span');count.className='inspiration-angle-count';count.textContent=item.references.length+' angles';media.append(count);
+  }
+  const copy=document.createElement('span');copy.className='inspiration-card-copy';
+  const title=document.createElement('strong');title.textContent=item.title;
+  const category=document.createElement('small');category.textContent=item.category;
+  copy.append(title,category);card.append(media,copy);
+  card.addEventListener('click',()=>openInspiration(item));inspGrid.append(card);
+ }
+ document.getElementById('inspiration-empty').hidden=visible.length!==0;
+}
+for(const category of ['All',...new Set(inspirationCatalog.map(item=>item.category))]){
+ const button=document.createElement('button');button.type='button';button.textContent=category;
+ button.setAttribute('aria-pressed',String(category==='All'));
+ button.addEventListener('click',()=>{
+  inspirationCategory=category;
+  for(const other of inspirationFilters.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+  renderInspiration();
+ });
+ inspirationFilters.append(button);
+}
+inspirationSearch.addEventListener('input',renderInspiration);
+renderInspiration();
 let selectedTextImage=null;
 const tiGallery=document.getElementById('ti-gallery');
 function renderTextImageGallery(){
@@ -689,6 +796,11 @@ sidebar.addEventListener('click',event=>{if(event.target.closest('a')){menu(fals
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus();}});
 mobile.addEventListener('change',()=>menu(false));
 addEventListener('hashchange',route);route();
+addEventListener('hashchange',()=>{
+ if(location.hash!=='#inspiration'&&inspirationDialog.open)inspirationDialog.close();
+ if(location.hash==='#inspiration')requestAnimationFrame(()=>{if(location.hash==='#inspiration')window.scrollTo(0,inspirationScroll);});
+ else if(location.hash==='#image'&&imageDeckOrigin==='inspiration')window.scrollTo(0,0);
+});
 </script>
 </body>
 </html>

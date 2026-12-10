@@ -1,0 +1,21 @@
+name: Inspiration browser checks
+on:
+  pull_request:
+    paths:
+      - 'studio.html'
+      - 'tests/inspiration-browser.py'
+      - '.github/workflows/inspiration.yml'
+      - 'assets/scenes/**'
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'selenium>=4.27,<5'
+      - run: python tests/inspiration-browser.py
